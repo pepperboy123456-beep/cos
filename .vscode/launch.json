@@ -1,0 +1,56 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Practice",
+            "request": "launch",
+            "mainClass": "slidingwindow.minimumwindowsubstring_lc76.rev2.Practice",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "Iterative",
+            "request": "launch",
+            "mainClass": "dynamicprogramming.climbingstairs_lc70.rev2.Iterative",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "GcdLcm",
+            "request": "launch",
+            "mainClass": "com.example.cos.GcdLcm",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "LoopsExample",
+            "request": "launch",
+            "mainClass": "com.example.cos.LoopsExample",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "ArraysExample",
+            "request": "launch",
+            "mainClass": "com.example.cos.ArraysExample",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "Run Current File",
+            "request": "launch",
+            "mainClass": "${file}",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "Run App",
+            "request": "launch",
+            "mainClass": "com.example.cos.App",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

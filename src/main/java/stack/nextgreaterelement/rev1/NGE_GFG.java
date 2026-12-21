@@ -1,0 +1,125 @@
+/*
+ * NGE.java
+ * 
+ * Copyright (c) 2017 by General Electric Company. All rights reserved.
+ * 
+ * The copyright to the computer software herein is the property of
+ * General Electric Company. The software may be used and/or copied only
+ * with the written permission of General Electric Company or in accordance
+ * with the terms and conditions stipulated in the agreement/contract
+ * under which the software has been supplied.
+ */
+package stack.nextgreaterelement.rev1;
+
+/**
+ * @author aftabhassan
+ *
+ */
+public class NGE_GFG 
+{
+  static class stack 
+  {
+      int top;
+      int items[] = new int[100];
+
+      // Stack functions to be used by printNGE
+      void push(int x) 
+      {
+          if (top == 99) 
+          {
+              System.out.println("Stack full");
+          } 
+          else
+          {
+              items[++top] = x;
+          }
+      }
+
+      int pop() 
+      {
+          if (top == -1) 
+          {
+              System.out.println("Underflow error");
+              return -1;
+          } 
+          else
+          {
+              int element = items[top];
+              top--;
+              return element;
+          }
+      }
+
+      boolean isEmpty() 
+      {
+          return (top == -1) ? true : false;
+      }
+  }
+
+  /* prints element and NGE pair for 
+     all elements of arr[] of size n */
+  static void printNGE(int arr[], int n) 
+  {
+      int i = 0;
+      stack s = new stack();
+      s.top = -1;
+      int element, next;
+
+      /* push the first element to stack */
+      s.push(arr[0]);
+
+      // iterate for rest of the elements
+      for (i = 1; i < n; i++) 
+      {
+          next = arr[i];
+
+          if (s.isEmpty() == false) 
+          {
+               
+              // if stack is not empty, then 
+              // pop an element from stack
+              element = s.pop();
+
+              /* If the popped element is smaller than 
+                 next, then a) print the pair b) keep 
+                 popping while elements are smaller and 
+                 stack is not empty */
+              while (element < next) 
+              {
+                  System.out.println(element + " -- " + next);
+                  if (s.isEmpty() == true)
+                      break;
+                  element = s.pop();
+              }
+
+              /* If element is greater than next, then 
+                 push the element back */
+              if (element > next)
+                  s.push(element);
+          }
+
+           /* push next to stack so that we can find next
+             greater for it */
+          s.push(next);
+      }
+
+      /* After iterating over the loop, the remaining 
+         elements in stack do not have the next greater 
+         element, so print -1 for them */
+      while (s.isEmpty() == false) 
+      {
+          element = s.pop();
+          next = -1;
+          System.out.println(element + " -- " + next);
+      }
+  }
+
+  public static void main(String[] args) 
+  {
+      int arr[] = { 11, 13, 21, 3 };
+      int n = arr.length;
+      printNGE(arr, n);
+  }
+}
+
+//Thanks to Rishabh Mahrsee for contributing this code 
