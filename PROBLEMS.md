@@ -3,7 +3,9 @@
 Imported 867 Java source files, organized by topic and problem.
 Browse the links below; filenames, separate attempts, revisions, and original attribution are preserved.
 Local exercises are listed alongside them; the migration manifest covers only imported files.
-Use the [review tracker](TRACKER.md) to record fresh practice, review dates, and notes.
+Use the [editable review table](https://github.com/users/pepperboy123456-beep/projects/1/views/1)
+to record fresh practice, review dates, and notes directly on GitHub.
+The [tracker guide](TRACKER.md) explains the statuses and keeps a linked problem directory.
 
 ## Running and debugging
 

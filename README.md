@@ -4,13 +4,20 @@ A Java problem-solving collection using Maven and JUnit 5.
 
 ## Review progress
 
-Use the [review tracker](TRACKER.md) to record fresh practice across all 303
-problem/exercise groups, including 217 distinct LeetCode problems. Each group
-has a status, last-reviewed date, next-review date, and notes. All entries
-start **Unreviewed**; adding a solution does not count as reviewing it.
+Open the [editable review table](https://github.com/users/pepperboy123456-beep/projects/1/views/1)
+to track fresh practice across all 303 problem/exercise groups, including 217
+distinct LeetCode problems. Sign in as the project owner to edit Status, Last
+reviewed, Next review, and Notes directly in the table. Changes save immediately;
+no Markdown editing or commit is needed.
 
-Edit the tracker after a practice session and commit the update, either locally
-or using GitHub's pencil button. Review dates are manual, not automatic reminders.
+Use the Code link to open a problem folder, or open a row's title for all its
+implementation links. Filter by Topic to focus on one area. The project is
+public to read; editing requires write access.
+
+All entries start Unreviewed; adding a solution does not count as reviewing it.
+Review dates are manual, not automatic reminders. The [tracker guide and linked
+problem directory](TRACKER.md) explain the statuses. Progress lives only in the
+GitHub Project, not in a second Markdown status table.
 
 ## Problem collection
 
@@ -72,8 +79,10 @@ public class MyProgram {
 
 The **Run Java** button and **Run Current File** also work for new classes
 without adding another launch configuration. Add the new problem to the
-[catalog](PROBLEMS.md) and [review tracker](TRACKER.md) so it remains easy to find
-and track.
+[catalog](PROBLEMS.md) and [linked problem directory](TRACKER.md). In the
+[review table](https://github.com/users/pepperboy123456-beep/projects/1/views/1),
+add a draft item with its implementation links, set Topic and Code, and start
+its Status as Unreviewed. Leave review dates blank until you practice it.
 The packaged JAR and `run.ps1` run `math.gcdlcm.GcdLcm` by default.
 
 ## Run with the installed local tools
