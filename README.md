@@ -2,6 +2,16 @@
 
 A Java problem-solving collection using Maven and JUnit 5.
 
+## Review progress
+
+Use the [review tracker](TRACKER.md) to record fresh practice across all 303
+problem/exercise groups, including 217 distinct LeetCode problems. Each group
+has a status, last-reviewed date, next-review date, and notes. All entries
+start **Unreviewed**; adding a solution does not count as reviewing it.
+
+Edit the tracker after a practice session and commit the update, either locally
+or using GitHub's pencil button. Review dates are manual, not automatic reminders.
+
 ## Problem collection
 
 Start with the [problem catalog](PROBLEMS.md) to browse 867 imported Java files
@@ -61,8 +71,9 @@ public class MyProgram {
 ```
 
 The **Run Java** button and **Run Current File** also work for new classes
-without adding another launch configuration. Add the new problem to the catalog
-so it remains easy to find.
+without adding another launch configuration. Add the new problem to the
+[catalog](PROBLEMS.md) and [review tracker](TRACKER.md) so it remains easy to find
+and track.
 The packaged JAR and `run.ps1` run `math.gcdlcm.GcdLcm` by default.
 
 ## Run with the installed local tools

@@ -3,6 +3,7 @@
 Imported 867 Java source files, organized by topic and problem.
 Browse the links below; filenames, separate attempts, revisions, and original attribution are preserved.
 Local exercises are listed alongside them; the migration manifest covers only imported files.
+Use the [review tracker](TRACKER.md) to record fresh practice, review dates, and notes.
 
 ## Running and debugging
 
