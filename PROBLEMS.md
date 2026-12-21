@@ -31,7 +31,7 @@ Compilation does not establish solution correctness.
 
 ## Topics
 
-- [arrays](#arrays) (75 files)
+- [arrays](#arrays) (76 files)
 - [backtracking](#backtracking) (22 files)
 - [binarysearch](#binarysearch) (36 files)
 - [binarytree](#binarytree) (131 files)
@@ -87,6 +87,7 @@ Compilation does not establish solution correctness.
 | [removeelement_lc27](src/main/java/arrays/removeelement_lc27/) | [RemoveElement_LC27.java](src/main/java/arrays/removeelement_lc27/RemoveElement_LC27.java) (main) |  | 0 |
 | [shortestunsortedcontinuoussubarray_lc581](src/main/java/arrays/shortestunsortedcontinuoussubarray_lc581/) | [GayleMethod.java](src/main/java/arrays/shortestunsortedcontinuoussubarray_lc581/GayleMethod.java) (main); [MaxMinMethod.java](src/main/java/arrays/shortestunsortedcontinuoussubarray_lc581/MaxMinMethod.java) (main); [SortingMethod.java](src/main/java/arrays/shortestunsortedcontinuoussubarray_lc581/SortingMethod.java) (main); [StackMethod.java](src/main/java/arrays/shortestunsortedcontinuoussubarray_lc581/StackMethod.java) (main) |  | 4 |
 | [shuffledeckamazon](src/main/java/arrays/shuffledeckamazon/) | [rev1/Practice.java](src/main/java/arrays/shuffledeckamazon/rev1/Practice.java) (main); [rev1/Practice2_AttendedIKAdHocAlumni.java](src/main/java/arrays/shuffledeckamazon/rev1/Practice2_AttendedIKAdHocAlumni.java) (main); [rev1/Practice2_AttendedIKAdHocAlumniGoodFeedback.java](src/main/java/arrays/shuffledeckamazon/rev1/Practice2_AttendedIKAdHocAlumniGoodFeedback.java) (main); [rev1/ShuffleDeck.java](src/main/java/arrays/shuffledeckamazon/rev1/ShuffleDeck.java) (main); [rev1/Solution.java](src/main/java/arrays/shuffledeckamazon/rev1/Solution.java) (main) |  | 0 |
+| [subarraysumequalsk_lc560](src/main/java/arrays/subarraysumequalsk_lc560/) | [Solution.java](src/main/java/arrays/subarraysumequalsk_lc560/Solution.java) (main) | prefixsums, hashing | 0 |
 | [threesum_lc15](src/main/java/arrays/threesum_lc15/) | [Aftab_PrintsDuplicatesAlsoSoDoesNotAnswerTheQuestion.java](src/main/java/arrays/threesum_lc15/Aftab_PrintsDuplicatesAlsoSoDoesNotAnswerTheQuestion.java) (main); [Solution.java](src/main/java/arrays/threesum_lc15/Solution.java) (main) |  | 0 |
 | [threesumclosest_lc16](src/main/java/arrays/threesumclosest_lc16/) | [Aftab.java](src/main/java/arrays/threesumclosest_lc16/Aftab.java) (main); [Practice.java](src/main/java/arrays/threesumclosest_lc16/Practice.java) (main); [Practice2.java](src/main/java/arrays/threesumclosest_lc16/Practice2.java) (main) |  | 0 |
 | [threesumsmaller_lc259](src/main/java/arrays/threesumsmaller_lc259/) | [Solution.java](src/main/java/arrays/threesumsmaller_lc259/Solution.java) (main) |  | 0 |
