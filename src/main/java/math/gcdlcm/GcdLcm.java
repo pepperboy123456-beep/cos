@@ -1,5 +1,5 @@
 
-package com.example.cos;
+package math.gcdlcm;
 
 import java.util.HashMap;
 import java.util.HashSet;

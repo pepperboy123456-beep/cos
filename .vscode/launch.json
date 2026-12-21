@@ -19,21 +19,7 @@
             "type": "java",
             "name": "GcdLcm",
             "request": "launch",
-            "mainClass": "com.example.cos.GcdLcm",
-            "projectName": "com.example-cos"
-        },
-        {
-            "type": "java",
-            "name": "LoopsExample",
-            "request": "launch",
-            "mainClass": "com.example.cos.LoopsExample",
-            "projectName": "com.example-cos"
-        },
-        {
-            "type": "java",
-            "name": "ArraysExample",
-            "request": "launch",
-            "mainClass": "com.example.cos.ArraysExample",
+            "mainClass": "math.gcdlcm.GcdLcm",
             "projectName": "com.example-cos"
         },
         {
@@ -41,14 +27,6 @@
             "name": "Run Current File",
             "request": "launch",
             "mainClass": "${file}",
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal"
-        },
-        {
-            "type": "java",
-            "name": "Run App",
-            "request": "launch",
-            "mainClass": "com.example.cos.App",
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal"
         }

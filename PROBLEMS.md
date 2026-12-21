@@ -2,6 +2,7 @@
 
 Imported 867 Java source files, organized by topic and problem.
 Browse the links below; filenames, separate attempts, revisions, and original attribution are preserved.
+Local exercises are listed alongside them; the migration manifest covers only imported files.
 
 ## Running and debugging
 
@@ -46,7 +47,7 @@ Compilation does not establish solution correctness.
 - [javalanguage.interfaces](#javalanguageinterfaces) (4 files)
 - [javalanguage.iterators](#javalanguageiterators) (30 files)
 - [linkedlist](#linkedlist) (32 files)
-- [math](#math) (46 files)
+- [math](#math) (47 files)
 - [matrix](#matrix) (38 files)
 - [queue](#queue) (9 files)
 - [recursion](#recursion) (9 files)
@@ -349,6 +350,7 @@ Compilation does not establish solution correctness.
 | [bulbswitcher_lc319](src/main/java/math/bulbswitcher_lc319/) | [BulbsAndPlayers_Meetup.java](src/main/java/math/bulbswitcher_lc319/BulbsAndPlayers_Meetup.java) (main) |  | 1 |
 | [countnumberswithuniquedigits_lc357](src/main/java/math/countnumberswithuniquedigits_lc357/) | [rev2/Practice.java](src/main/java/math/countnumberswithuniquedigits_lc357/rev2/Practice.java) (main); [rev2/Practice2.java](src/main/java/math/countnumberswithuniquedigits_lc357/rev2/Practice2.java) (main); [rev2/Solution.java](src/main/java/math/countnumberswithuniquedigits_lc357/rev2/Solution.java) (main) |  | 0 |
 | [dividetwointegers_lc29](src/main/java/math/dividetwointegers_lc29/) | [rev1/Copied.java](src/main/java/math/dividetwointegers_lc29/rev1/Copied.java) (main); [rev1/Debug.java](src/main/java/math/dividetwointegers_lc29/rev1/Debug.java) (main); [rev1/Practice2.java](src/main/java/math/dividetwointegers_lc29/rev1/Practice2.java) (main); [rev1/Solution.java](src/main/java/math/dividetwointegers_lc29/rev1/Solution.java) (main) |  | 0 |
+| [gcdlcm](src/main/java/math/gcdlcm/) | [GcdLcm.java](src/main/java/math/gcdlcm/GcdLcm.java) (main) |  | 0 |
 | [makenumbersmatch](src/main/java/math/makenumbersmatch/) | [Aftab.java](src/main/java/math/makenumbersmatch/Aftab.java) (main) |  | 0 |
 | [minimummovestoequalarrayelements_lc453](src/main/java/math/minimummovestoequalarrayelements_lc453/) | [rev1/Practice.java](src/main/java/math/minimummovestoequalarrayelements_lc453/rev1/Practice.java) (main); [rev1/Practice2.java](src/main/java/math/minimummovestoequalarrayelements_lc453/rev1/Practice2.java) (main); [rev1/Solution.java](src/main/java/math/minimummovestoequalarrayelements_lc453/rev1/Solution.java) (main) |  | 0 |
 | [minimummovestoequalarrayelementsii_lc462](src/main/java/math/minimummovestoequalarrayelementsii_lc462/) | [rev1/Solution.java](src/main/java/math/minimummovestoequalarrayelementsii_lc462/rev1/Solution.java) (main) |  | 0 |

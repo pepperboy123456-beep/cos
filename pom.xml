@@ -37,7 +37,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.example.cos.App</mainClass>
+                            <mainClass>math.gcdlcm.GcdLcm</mainClass>
                         </manifest>
                     </archive>
                 </configuration>

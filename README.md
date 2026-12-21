@@ -5,7 +5,7 @@ A Java problem-solving collection using Maven and JUnit 5.
 ## Problem collection
 
 Start with the [problem catalog](PROBLEMS.md) to browse 867 imported Java files
-in 301 problem/example groups, organized by topic. The source folders live
+and local exercises, organized by topic. The source folders live
 directly under `src/main/java`: `arrays`, `binarytree`, `graphs`,
 `dynamicprogramming`, `strings`, `matrix`, and other topics, without legacy
 `gos`, `AAT`, or `ZTODO` subdivisions.
@@ -15,7 +15,7 @@ subfolders where needed. Colliding legacy copies are retained as separate
 attempts, not overwritten or silently deduplicated. Shared helper imports and
 package declarations match the new locations.
 
-The [migration manifest](migration.csv) records every original and new path,
+The [migration manifest](migration.csv) records each imported file's original and new path,
 package, legacy group, entry-point marker, and source checksum. Original
 comments and attribution remain in the sources. The former `ZTODO` designation
 is recorded as provenance, not as a correctness assessment. Videos, images,
@@ -40,21 +40,10 @@ Debug > Variables > Local** to inspect variables, or add expressions under
 **Watch**. Use **F10** to step over and **F5** to continue.
 
 Alternatively, select **Run Current File** in **Run and Debug** and click
-the green play button. **Run App** launches the original greeting example.
+the green play button. The **GcdLcm** configuration launches the local
+[GCD/LCM exercise](src/main/java/math/gcdlcm/GcdLcm.java).
 
-### Multiple programs
-
-Each class below has its own `public static void main(String[] args)`:
-
-- [App.java](src/main/java/com/example/cos/App.java): greeting
-- [NumbersExample.java](src/main/java/com/example/cos/NumbersExample.java): arithmetic
-- [LoopsExample.java](src/main/java/com/example/cos/LoopsExample.java): squares from 1 to 5
-- [ArraysExample.java](src/main/java/com/example/cos/ArraysExample.java): sorting and summing
-- [StringsExample.java](src/main/java/com/example/cos/StringsExample.java): string operations
-
-Open the Java file you want to run, select **Run Current File** in the
-**Run and Debug** dropdown, and click the green play button. Keep that Java file
-active when launching. Only its `main` runs; the other programs do not run.
+### Adding a problem
 
 For a new problem, create a folder under the appropriate topic in
 `src/main/java`, use a matching lowercase package, and give each independently
@@ -74,7 +63,7 @@ public class MyProgram {
 The **Run Java** button and **Run Current File** also work for new classes
 without adding another launch configuration. Add the new problem to the catalog
 so it remains easy to find.
-The packaged JAR and `run.ps1` still run `App` by default.
+The packaged JAR and `run.ps1` run `math.gcdlcm.GcdLcm` by default.
 
 ## Run with the installed local tools
 
@@ -83,7 +72,6 @@ From this folder, build, test, and run:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 -Name Ada
 ```
 
 The script requires the local tools. The standalone commands below can instead
@@ -108,17 +96,16 @@ After building:
 
 ```powershell
 java -jar target\cos-1.0-SNAPSHOT.jar
-java -jar target\cos-1.0-SNAPSHOT.jar Ada
 ```
 
-The default output is `Hello, World!`. Passing a name prints a personalized greeting.
+The default example prints the prime factors of 54 and 63, followed by
+`GCD: 9` and `LCM: 378`. Edit the example's input numbers to try other values.
 
 ## Layout
 
 - [PROBLEMS.md](PROBLEMS.md): topic/problem/implementation catalog
 - [migration.csv](migration.csv): original-to-current source mapping and checksums
 - `src/main/java/<topic>/`: imported problems and language examples
-- `src/main/java/com/example/cos/`: existing examples and local exercises
 - `pom.xml`: build and dependencies
-- `src/main/java/com/example/cos/App.java`: application entry point
-- `src/test/java/com/example/cos/AppTest.java`: greeting tests
+- [GcdLcm.java](src/main/java/math/gcdlcm/GcdLcm.java): default application entry point
+- [GcdLcmTest.java](src/test/java/math/gcdlcm/GcdLcmTest.java): GCD/LCM example test

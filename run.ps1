@@ -1,7 +1,3 @@
-param(
-    [string]$Name = 'World'
-)
-
 $ErrorActionPreference = 'Stop'
 $jdk = @(Get-ChildItem -LiteralPath "$PSScriptRoot\.tools\java" -Directory -Filter 'jdk-*')
 if ($jdk.Count -ne 1) {
@@ -21,7 +17,7 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "Maven build failed with exit code $LASTEXITCODE."
     }
-    & "$env:JAVA_HOME\bin\java.exe" -jar "$PSScriptRoot\target\cos-1.0-SNAPSHOT.jar" $Name
+    & "$env:JAVA_HOME\bin\java.exe" -jar "$PSScriptRoot\target\cos-1.0-SNAPSHOT.jar"
     if ($LASTEXITCODE -ne 0) {
         throw "Application failed with exit code $LASTEXITCODE."
     }
