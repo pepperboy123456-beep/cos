@@ -3,6 +3,41 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Solution2026Optimized",
+            "request": "launch",
+            "mainClass": "arrays.productofarrayexceptself_lc238.rev1.Solution2026Optimized",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "Solution2026",
+            "request": "launch",
+            "mainClass": "arrays.productofarrayexceptself_lc238.rev1.Solution2026",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "ThreeSumApproach_2026",
+            "request": "launch",
+            "mainClass": "arrays.threesum_lc15.ThreeSumApproach_2026",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "HashSetApproach_2026",
+            "request": "launch",
+            "mainClass": "arrays.longestconsecutivesequence_lc128.rev1.HashSetApproach_2026",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "AALeetCodeFormatter",
+            "request": "launch",
+            "mainClass": "tools.leetcodeformatter.AALeetCodeFormatter",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
             "name": "Practice",
             "request": "launch",
             "mainClass": "slidingwindow.minimumwindowsubstring_lc76.rev2.Practice",

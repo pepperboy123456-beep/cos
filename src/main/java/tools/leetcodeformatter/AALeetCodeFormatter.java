@@ -25,7 +25,7 @@ public class AALeetCodeFormatter {
     
     public void formatter()
     {
-        String string = "672. Bulb Switcher II";
+        String string = "560. Subarray Sum Equals K";
                 
         String[] parts = string.split(Pattern.quote("."));
         String qNo = parts[0];
