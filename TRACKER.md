@@ -17,6 +17,10 @@ instructions and linked problem directory, not a second copy of statuses or date
 4. After practicing, edit Status and Last reviewed directly in their cells.
 5. Set Next review and add a short note about what you missed or want to remember.
 
+After each completed review, advance Status from Unreviewed to 1-Reviewed,
+then 2-Reviewed through 5-Reviewed. Last reviewed records the latest session;
+use Notes if you want to keep dates or observations from earlier rounds.
+
 Changes save immediately in the Project; there is no commit or Markdown editing
 step. The table is public to read, but editing requires write access. All 869
 implementation links are also preserved in the [problem catalog](PROBLEMS.md).
@@ -30,7 +34,11 @@ passing tests, and commits do not count as a fresh review.
 | Status | Meaning |
 | --- | --- |
 | Unreviewed | No fresh review recorded since tracking began. |
-| Reviewed | Worked through the solution and can explain it; references may have been used. |
+| 1-Reviewed | Completed the first review and can explain the solution; references may have been used. |
+| 2-Reviewed | Completed the second review. |
+| 3-Reviewed | Completed the third review. |
+| 4-Reviewed | Completed the fourth review. |
+| 5-Reviewed | Completed the fifth review. |
 | Solved unaided | Implemented and tested the solution without looking at an existing solution. |
 | Revisit | Needs another attempt or a clearer understanding. |
 
