@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Solution_2026",
+            "request": "launch",
+            "mainClass": "slidingwindow.longestsubstringwithoutrepeatingcharacters_lc3.rev2.Solution_2026",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
             "name": "HashSetApproachFinal_2026",
             "request": "launch",
             "mainClass": "arrays.longestconsecutivesequence_lc128.rev1.HashSetApproachFinal_2026",
