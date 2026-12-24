@@ -27,18 +27,14 @@ public class Solution_2026 {
             set.add(nums[i]);
         }
 
-        for(int i=0;i<nums.length;i++) {
-            if(!set.contains(nums[i]-1)) {
+        for(int num : set) {
+            if(num == Integer.MIN_VALUE || !set.contains(num-1)) {
                 length = 1;
-                int next = nums[i] + 1;
+                int next = num;
 
-                while(true) {
-                    if(set.contains(next)) {
-                        next++;
-                        length++;
-                    } else {
-                        break;
-                    }
+                while(next != Integer.MAX_VALUE && set.contains(next+1)) {
+                    next++;
+                    length++;
                 }
 
                 longest = Math.max(length, longest);
