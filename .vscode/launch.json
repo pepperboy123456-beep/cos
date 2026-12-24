@@ -3,6 +3,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "HashSetApproachFinal_2026",
+            "request": "launch",
+            "mainClass": "arrays.longestconsecutivesequence_lc128.rev1.HashSetApproachFinal_2026",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "HashSetApproach2_2026",
+            "request": "launch",
+            "mainClass": "arrays.longestconsecutivesequence_lc128.rev1.HashSetApproach2_2026",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
             "name": "Solution2026Optimized",
             "request": "launch",
             "mainClass": "arrays.productofarrayexceptself_lc238.rev1.Solution2026Optimized",
