@@ -138,3 +138,49 @@ Also account for integer overflow when checking `number - 1` or `number + 1`.
 **What to check:** Can I identify the sequence-starting condition without being prompted?
 
 **Current assessment:** Understood the algorithm and implemented it after receiving three conceptual hints. Not yet independently solved.
+
+## 10. Revision #2 - December 24, 2026
+
+**File:** `Solution_2026.java`  
+**Attempt:** Second spaced attempt, more than one day after December 21  
+**Algorithm recall:** Independent - I explained the HashSet and sequence-start approach before coding.  
+**Java implementation:** Written independently, with no hints before submission.  
+**Time to solution:** Not recorded.  
+**Help after submission:** Code review and an explanation of the required corrections.  
+**Assessment:** Main algorithm recalled independently; full edge-case and complexity correctness needed corrections. Not yet independently mastered end-to-end.
+
+### What I got right without hints
+
+- Build a `HashSet` of the input numbers.
+- Only count a sequence when the previous value is absent.
+- Extend forward and track the longest count.
+- Handle `null` and empty arrays; return the right result on the main example.
+- Explain the intended average O(n) algorithm and O(n) space.
+
+### Mistake I repeated: iterating over `nums`
+
+I used `for (int i = 0; i < nums.length; i++)` to find sequence starts, even though the set contained unique values. This is the **same duplicate-work mistake from December 21**. The answer can still be correct, but an input with many copies of the same sequence start can trigger repeated scans and O(n^2) work.
+
+**Fix:** Iterate `for (int num : set)` so each distinct start is considered only once. This is essential to the average O(n) argument, not just a style change.
+
+### Edge case I needed explained: integer overflow
+
+Java `int` wraps at its boundaries: `Integer.MIN_VALUE - 1` becomes `Integer.MAX_VALUE`, and `Integer.MAX_VALUE + 1` becomes `Integer.MIN_VALUE`. Those extremes are **not** consecutive numbers.
+
+**Fix:** Treat `Integer.MIN_VALUE` as a valid start without subtracting one; while extending the sequence, stop before incrementing `Integer.MAX_VALUE`.
+
+### Minimal edits applied to my submitted implementation
+
+1. Replace the second `for (... nums ...)` with `for (int num : set)`.
+2. Start condition: `num == Integer.MIN_VALUE || !set.contains(num - 1)`.
+3. Start `next = num`; loop while `next != Integer.MAX_VALUE && set.contains(next + 1)`, then increment `next` and `length`.
+
+Everything else in `Solution_2026.java` was kept as written. The original attempt remains recoverable from Git history.
+
+**Cases to test:** duplicates `[1, 1, 1, 2, 3, 4]` -> 4; empty `[]` -> 0; extremes `[Integer.MIN_VALUE, Integer.MAX_VALUE]` -> 1; top boundary `[Integer.MAX_VALUE-1, Integer.MAX_VALUE]` -> 2.
+
+## 11. Next review - Revision #3
+
+**Earliest:** At least one full day after the December 24 attempt.  
+**Goal:** Implement the entire O(n) solution independently, including duplicates and integer boundaries, without reopening this file.  
+**Track:** Start/end time, any hints requested, and whether the final implementation needed corrections.
