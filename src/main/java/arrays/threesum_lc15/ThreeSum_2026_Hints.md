@@ -36,7 +36,7 @@ Storing the **last** index is sufficient: if any occurrence of `key` comes after
 
 **2. Confusing unique index triples with unique value triples:** The condition `k > j` avoids reusing indices, but duplicate values at different indices can still produce identical answers. For `[-1, -1, 0, 1, 1]`, `[-1, 0, 1]` must appear just once.
 
-**3. `output.contains(result)`:** I correctly thought to sort each triplet and check whether it already existed. But `LinkedList.contains` scans previous results, potentially making the overall approach much slower. Use a `HashSet<List<Integer>>` for expected O(1) deduplication.
+**3. Duplicate detection - I needed a hint to use a HashSet:** I independently proposed sorting each triplet and checking `output.contains(result)` to avoid duplicate answers. I **did not independently think of using a HashSet**. The review pointed out that `LinkedList.contains` scans the previous results and **explicitly suggested `HashSet<List<Integer>>`** for expected O(1) duplicate checks. After that hint, I understood the difference and implemented the set-based approach. **Record this as a hint received, not independent discovery.**
 
 **4. Forgot to add to `output`:** One draft called `seen.add(result)` but forgot `output.add(result)`. The actual output list stayed empty.
 
