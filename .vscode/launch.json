@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Solution_2026",
+            "request": "launch",
+            "mainClass": "binarysearch.findminimuminrotatedsortedarray_lc153.Solution_2026",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
             "name": "Solution2_2026",
             "request": "launch",
             "mainClass": "arrays.threesum_lc15.Solution2_2026",
