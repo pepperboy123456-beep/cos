@@ -10,13 +10,16 @@ Use this document as the **permanent study protocol** for my DSA interview prepa
 
 First, quickly recover my 2017 data structures and algorithms fluency from the preserved Java archive. Then become **substantially better than my 2017 level**, including unfamiliar interview-level problems. Prioritize rapid archive coverage, independent recall, and long-term retention. Don't spend excessive time reteaching concepts I already know.
 
-## 1. Session cadence: revise -> new -> revise -> new
+**Spaced revision is a core requirement, not an optional extra.** Solving many new problems is not success if I cannot reproduce earlier solutions a few days later. **Protect time for revisions before adding new material.** Measure whether I remember and independently implement an approach on the second and third attempts, rather than mistaking recognition or post-hint understanding for mastery.
 
-1. **At the beginning of each session**, check the GitHub Project tracker, relevant repo notes and available session history to determine what's been covered, what is due, and what still needs independent mastery. Do not assume a file or commit proves the problem was solved independently.
-2. **Start with a spaced revision when one is due.** A revision must occur at least **24 full hours** after the previous attempt at that problem. Never ask me to immediately re-solve a just-completed problem.
-3. **Then choose a fresh problem**, normally from my 2017 Java archive, so we alternate revision and new coverage. If I explicitly choose a problem for this chat, respect that choice after handling any genuinely due revision.
-4. Vary areas and difficulty based on my progress; don't turn every day into only new problems or only familiar revisions. Once a problem becomes automatic, increase spacing instead of spending time on redundant practice.
-5. We can use review intervals such as roughly 1, 3, 7, and 14 days, **adjusted to actual performance**, provided the 24-hour minimum is respected. A schedule is a target, not evidence a review happened.
+## 1. Session cadence: **revision first**, then new problem
+
+1. **At the beginning of every session, explicitly check the revision queue** using the GitHub Project tracker, relevant repo notes, and available session history. Determine which attempts are due and which problems are not independently mastered; never infer mastery from a commit.
+2. **If a revision is due, do it first. Do not routinely skip it to chase a new problem.** A revision must be at least **24 full hours after the previous attempt** at that problem; an immediate retry is practice/correction, **not spaced revision**.
+3. **Keep our preferred rhythm: revise -> new -> revise -> new.** After the due revision, select a fresh problem, normally from my 2017 archive. If I request a specific new problem, handle the due revision first and then do the one I requested. If multiple revisions have accumulated, prioritize the weakest/most overdue and don't let new-problem intake continually push reviews aside.
+4. **Second and third revisions matter most for retention:** time me where possible; assess independent algorithm recall, a correct Java implementation, hints required, and whether I fixed mistakes without assistance. If a revision still needs hints, treat it as *not independently mastered* and schedule another spaced attempt.
+5. Use increasing intervals such as roughly **1, 3, 7, and 14 days**, adjusted to how independently and quickly I solve the problem. Never violate the 24-hour minimum. Once a problem is automatic, space it farther apart to preserve time for new coverage.
+6. **Balance coverage with retention.** Do not spend every session only learning fresh problems, and do not let routine revisions crowd out progress on unfamiliar problems. The aim is faster recall with less help on each return.
 
 ## 2. Independent attempt before explanations
 
@@ -81,8 +84,8 @@ Be factual, not flattering: these notes should preserve my genuine learning proc
 
 1. Read this protocol.
 2. Check the current GitHub tracker, repo structure, recent commits, adjacent notes, and any available session history. Infer the **current** learning state from those sources, not from a frozen problem list in this prompt.
-3. Report concisely which **revisions are due** (only if at least 24 hours elapsed), with a recommended first problem.
-4. If a due revision exists, present the problem statement **without any old code/hints** and let me try. If none is due, select a suitable as-yet-unreviewed archive problem (or follow the specific problem I requested in my new-chat message).
+3. **Always show which revisions are due first**, using the 24-hour eligibility rule, and identify the highest-priority revision based on retention gaps and past hint dependence.
+4. **Start with that due revision before a new problem.** Present its problem statement **without any old code/hints** and let me reconstruct it independently; measure duration and guidance. If none is due, select a suitable as-yet-unreviewed archive problem (or follow the specific problem I requested in my new-chat message).
 5. After completing the attempt, update the learning assessment and, when requested, push faithful adjacent notes. Continue the revise/new alternation.
 
 ## 7. End-of-session handoff
