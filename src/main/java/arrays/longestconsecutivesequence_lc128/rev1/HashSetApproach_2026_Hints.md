@@ -238,3 +238,25 @@ MAX-2 -> MAX-1 -> MAX -> MIN -> MIN+1             length 5 (wrong)
 At `num = MAX-2`, with `count = 3`, `(long) num + count` is `2147483648`, greater than `Integer.MAX_VALUE`. A pure `int` addition instead wraps to `Integer.MIN_VALUE`, which appears in the set and wrongly extends the sequence.
 
 **Next check:** Confirm the overflow-safe fix in the actual Java submission and record elapsed time if known. Since guidance was required, a future spaced attempt at least 24 hours later is needed to establish fully independent mastery of boundaries and complexity. Don't infer independent mastery from a corrected implementation.
+
+## 13. Revision #3 final corrected Java submission - December 27, 2026
+
+After discussing why `(long) num + count <= Integer.MAX_VALUE` is needed, I submitted the corrected `Solution_Practice_2026` code. One intermediate submission accidentally used `>` instead of `<=` and failed ordinary consecutive sequences; that reversed operator was identified during review and I corrected it in the last submission.
+
+The final submitted inner condition was:
+
+```java
+if ((long) num + count <= Integer.MAX_VALUE && seen.contains(num + count)) {
+    count++;
+} else {
+    break;
+}
+```
+
+The surrounding code iterates distinct values with `for (int num : seen)`, recognizes `Integer.MIN_VALUE` as a start with `num == Integer.MIN_VALUE || !seen.contains(num - 1)`, and handles null/empty input.
+
+**Verification:** The assistant compiled a copy of the submitted Java method with OpenJDK 21 and ran 10 explicit test arrays plus null and 10,000 randomized arrays against an independent sorted-set reference implementation; all passed. The user's GitHub Java file was **not** changed or verified as pushed. The example `{6, 100, 4, 200, 1, 3, 2, 5, 7}` returns 7.
+
+**Complexity:** O(n) expected time and O(n) auxiliary space, because the distinct starts each scan a disjoint sequence.
+
+**Assessment:** Revision #3 completed with independent algorithm recall and independently written initial implementation, then guided correction of duplicate-performance and integer-boundary issues. Correct final Java submitted, but not an end-to-end unaided solution. **Elapsed time still not recorded.** Schedule another independent attempt **no earlier than 24 hours after December 27, 2026**; focus on duplicate-work prevention and safe arithmetic without prompts.
