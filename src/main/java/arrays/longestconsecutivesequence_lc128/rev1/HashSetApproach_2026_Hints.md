@@ -1,9 +1,10 @@
 # LC 128 - Longest Consecutive Sequence
 
-**Date:** December 21, 2026  
-**Status:** Solved with hints  
+**First attempt:** December 21, 2026  
+**Latest coding revision:** #3, December 27, 2026 - final corrected implementation now pushed as [`Solution_2026.java`](Solution_2026.java).  
+**Current assessment:** Independent core algorithm recall; full implementation correctness achieved after guided performance and integer-boundary fixes. Not yet independently mastered end to end.  
 **Approach:** HashSet  
-**Time:** O(n) average  
+**Time:** O(n) expected  
 **Space:** O(n)
 
 ## 1. My initial approach
@@ -129,7 +130,7 @@ Also account for integer overflow when checking `number - 1` or `number + 1`.
 4. Don't use a HashMap when a HashSet provides all the information needed.
 5. Test empty arrays, duplicates, negative numbers, and integer boundaries.
 
-## 9. Next review
+## 9. Original review plan after the first attempt
 
 **Goal:** Solve LC 128 again, without opening this file or my previous solution.
 
@@ -141,7 +142,7 @@ Also account for integer overflow when checking `number - 1` or `number + 1`.
 
 ## 10. Revision #2 - December 24, 2026
 
-**File:** `Solution_2026.java`  
+**File at the time:** `Solution_2026.java` (subsequently updated by the December 27 revision #3 submission)  
 **Attempt:** Second spaced attempt, more than one day after December 21  
 **Algorithm recall:** Independent - I explained the HashSet and sequence-start approach before coding.  
 **Java implementation:** Written independently, with no hints before submission.  
@@ -175,11 +176,11 @@ Java `int` wraps at its boundaries: `Integer.MIN_VALUE - 1` becomes `Integer.MAX
 2. Start condition: `num == Integer.MIN_VALUE || !set.contains(num - 1)`.
 3. Start `next = num`; loop while `next != Integer.MAX_VALUE && set.contains(next + 1)`, then increment `next` and `length`.
 
-Everything else in `Solution_2026.java` was kept as written. The original attempt remains recoverable from Git history.
+Those were the edits recorded for the December 24 version. The file was later updated for revision #3; the current pushed implementation is documented in section 12. Earlier attempt history remains recoverable from Git.
 
 **Cases to test:** duplicates `[1, 1, 1, 2, 3, 4]` -> 4; empty `[]` -> 0; extremes `[Integer.MIN_VALUE, Integer.MAX_VALUE]` -> 1; top boundary `[Integer.MAX_VALUE-1, Integer.MAX_VALUE]` -> 2.
 
-## 11. Next review - Revision #3
+## 11. Review plan recorded after revision #2
 
 **Earliest:** At least one full day after the December 24 attempt.  
 **Goal:** Implement the entire O(n) solution independently, including duplicates and integer boundaries, without reopening this file.  
@@ -188,7 +189,7 @@ Everything else in `Solution_2026.java` was kept as written. The original attemp
 ## 12. Revision #3 - December 27, 2026 (consolidated learning log)
 
 **Attempt:** Third spaced Java coding attempt, after revision #2 on December 24.  
-**Class submitted in chat:** `Solution_Practice_2026` in the `rev1` package. The exact newly named file was **not yet visible on the repository's default branch when checked**; do not infer a GitHub push from the chat submission. The existing [`Solution_2026.java`](Solution_2026.java) currently contains the same corrected method, but is an earlier-named file.  
+**Submission and committed file:** I submitted the final implementation in chat under the name `Solution_Practice_2026` in the `rev1` package, then pushed it under the existing class name [`Solution_2026.java`](Solution_2026.java). The connected GitHub integration **verified the actual current `main` branch contents on December 27**, including the corrected minimum-start and maximum-boundary conditions. The Java code was not edited by the assistant in GitHub.  
 **Duration:** Not recorded.  
 **Initial algorithm recall:** Independent. **Final code:** Correct after guided edge-case and performance corrections.  
 **Mastery:** Not yet a fully independent end-to-end delayed implementation; one more cold coding revision is worthwhile.
@@ -257,7 +258,7 @@ Starting at `num = MAX - 2`, when `count = 3`:
 
 **My own follow-up observation:** If the original illustration had included `12,13,14`, removing `13` would **still give answer 3**, because the `MAX-2,MAX-1,MAX` sequence alone has length 3. The reviewer confirmed this conclusion. That inference and my explanation of why MIN has no valid predecessor were my own understandings after the guided example.
 
-### D. Final method submitted in chat
+### D. Final method submitted in chat and pushed as `Solution_2026.java`
 
 ```java
 public int longestConsecutive(int[] nums) {
@@ -294,7 +295,7 @@ public int longestConsecutive(int[] nums) {
 
 **Why O(n) expected time:** The set contains each distinct number once. We scan a sequence only at its true start, and each distinct number belongs to at most one scanned run. Average set operations are O(1); space is O(n). The `long` addition is safe here and avoids false adjacency across the signed-int wraparound.
 
-**Actual Java verification:** A temporary copy of this submitted method was compiled with **OpenJDK 21** and tested using an independent `TreeSet`-based reference with safe long-valued predecessor comparisons. **10 explicit arrays, a null case, and 10,000 seeded randomized arrays passed**. The sample `main` input prints `7`. This is testing of a copy of the code in chat; it does **not** prove that `Solution_Practice_2026.java` has been pushed or that repository tests were run.
+**Java verification on December 27, 2026:** After reading the current GitHub [`Solution_2026.java`](Solution_2026.java), an isolated copy of that implementation was compiled with **OpenJDK 21**. It passed **12 explicit test arrays, a null input, and 10,000 seeded randomized arrays**, each compared with an independent `TreeSet`-based reference implementation using overflow-safe long arithmetic. The submitted `main` example printed `7`. **The pushed source was independently inspected, but the repository's full build/test suite was not run.**
 
 ### E. Comparison with my 2017 archive (read only after revision #3 submission)
 
@@ -307,4 +308,4 @@ public int longestConsecutive(int[] nums) {
 - **Markdown-note review:** Deliberately revisit this file, the diagrams, and especially the repeating duplicate-performance mistake and the two overflow checks. Suggested target: **December 28**. Mark the actual review date only when it happens; reading these notes is not coding revision #4.
 - **Coding revision #4:** Suggested **December 29-30**, or later, and **at least 24 full hours after the actual December 27 coding attempt**. Reconstruct Java without looking at this file immediately beforehand. If this file was reviewed a day or two earlier, record that notes exposure honestly. Aim for independent duplicate handling and boundary checks, correct on the first submission.
 
-**Outcome at end of December 27:** Final algorithm correct after guidance; independent core algorithm recall is strong, but complete independent mastery of duplicates and `int` overflow remains to be demonstrated on a later spaced attempt.
+**Outcome at end of December 27:** The latest corrected code is pushed as `Solution_2026.java` and passes the isolated Java verification above. The core algorithm was recalled independently, but the duplicate-performance and `int` boundary corrections were guided. End-to-end independent mastery remains to be demonstrated in a later spaced coding revision. **The notes review is scheduled, not yet completed.**
