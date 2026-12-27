@@ -15,32 +15,32 @@ public class Solution_2026 {
     }
     
     public int longestConsecutive(int[] nums) {
-        if(nums == null || nums.length == 0) {
-            return  0;
-        }
+        HashSet<Integer> seen = new HashSet<>();
+        int longest = 0;
 
-        HashSet<Integer> set = new HashSet<>();
-        int longest = 1;
-        int length = 1;
+        if(nums == null) {
+            return 0;
+        }
 
         for(int i=0;i<nums.length;i++) {
-            set.add(nums[i]);
+            seen.add(nums[i]);
         }
 
-        for(int num : set) {
-            if(num == Integer.MIN_VALUE || !set.contains(num-1)) {
-                length = 1;
-                int next = num;
+        for(int num: seen) {
+            if(num == Integer.MIN_VALUE || !seen.contains(num-1)) {
+                int count = 1;
 
-                while(next != Integer.MAX_VALUE && set.contains(next+1)) {
-                    next++;
-                    length++;
+                while(true) {
+                    if((long) num + count <= Integer.MAX_VALUE && seen.contains(num + count)) {
+                        count++;
+                    } else {
+                        break;
+                    }
                 }
-
-                longest = Math.max(length, longest);
+                longest = Math.max(longest, count);
             }
         }
 
-        return longest;
+        return  longest;
     }
 }
