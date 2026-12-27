@@ -185,37 +185,49 @@ Everything else in `Solution_2026.java` was kept as written. The original attemp
 **Goal:** Implement the entire O(n) solution independently, including duplicates and integer boundaries, without reopening this file.  
 **Track:** Start/end time, any hints requested, and whether the final implementation needed corrections.
 
+## 12. Revision #3 - December 27, 2026 (consolidated learning log)
 
-## 12. Revision #3 - December 27, 2026: independent recall and integer-boundary lesson
-
-**Java class submitted in chat:** `Solution_Practice_2026` (same `rev1` package). GitHub commit for this class has not been verified.  
-**Initial algorithm recall:** Independent, without a preceding hint in this revision. Built a `HashSet`, identified potential sequence starts, and counted forward.  
+**Attempt:** Third spaced Java coding attempt, after revision #2 on December 24.  
+**Class submitted in chat:** `Solution_Practice_2026` in the `rev1` package. The exact newly named file was **not yet visible on the repository's default branch when checked**; do not infer a GitHub push from the chat submission. The existing [`Solution_2026.java`](Solution_2026.java) currently contains the same corrected method, but is an earlier-named file.  
 **Duration:** Not recorded.  
-**Outcome at this point:** The core algorithm was recalled independently, but duplicate-performance and integer-overflow fixes were suggested during review. The last submitted Java still used the unsafe upper-bound expression; a fully corrected final version has not yet been submitted or verified. **Not yet demonstrated end-to-end independently mastered.**
+**Initial algorithm recall:** Independent. **Final code:** Correct after guided edge-case and performance corrections.  
+**Mastery:** Not yet a fully independent end-to-end delayed implementation; one more cold coding revision is worthwhile.
 
-### Actual revision #3 corrections and guidance
+### A. What I independently reconstructed before receiving feedback
 
-1. **Repeated work with duplicates.** The first draft iterated the original `nums` array to find sequence starts, potentially recounting the same sequence for duplicate starts. The reviewer suggested iterating `for (int num : seen)` instead; I made that change.
-2. **The smallest integer as a sequence start.** My interim condition was `num != Integer.MIN_VALUE && !seen.contains(num - 1)`, which excluded the smallest integer entirely. After review I changed it to `num == Integer.MIN_VALUE || !seen.contains(num - 1)`.
-3. **The largest integer during counting.** My latest submitted loop still checked `num != Integer.MAX_VALUE && seen.contains(num + count)`. The reviewer pointed out that `num + count` can overflow even when `num` itself is not `MAX_VALUE`. The corrected expression was supplied, not independently discovered:
+My initial Java implementation built a `HashSet<Integer> seen`, initialized `longest = 0`, returned 0 for null input, identified sequence starts by checking if `num - 1` was absent, and extended each sequence by increasing `count`. The main example `{6,100,4,200,1,3,2,5,7}` gives **7**. I did not require a hint to reconstruct the HashSet approach or to begin coding.
 
-```java
-if ((long) num + count <= Integer.MAX_VALUE && seen.contains(num + count)) {
-    count++;
-} else {
-    break;
-}
-```
+However, my first submission's second loop iterated `nums` rather than `seen`, and its arithmetic did not protect the integer boundaries. Those corrections came **after review**, not from my unaided initial solution.
 
-The cast happens **before addition**. Once the left condition fails, Java's short-circuit `&&` avoids evaluating the unsafe `int` addition in the set lookup.
+### B. Actual changes, feedback and misunderstandings, in order
 
-### My own understanding after the walkthrough
+1. **Duplicate-work performance.** I initially searched for starts using `for (int i = 0; i < nums.length; i++)`. If the same start occurs many times, the same long sequence can be scanned repeatedly (up to O(n²) work). **Reviewer suggestion:** iterate distinct values with `for (int num : seen)`. I applied this change. This was the same class of mistake discussed in earlier revisions; preserve that recurrence rather than recording it as an independently discovered fix.
 
-I explicitly observed: **`Integer.MIN_VALUE` is already the minimum possible Java `int`, so there is no valid `int` predecessor to look for.** This explains why it must qualify as a sequence start. Numerically, `Integer.MIN_VALUE - 1` wraps around to `Integer.MAX_VALUE`; that is Java overflow, not a true consecutive predecessor.
+2. **Incorrect exclusion of `Integer.MIN_VALUE`.** An intermediate version used:
+   ```java
+   if (num != Integer.MIN_VALUE && !seen.contains(num - 1)) {
+   ```
+   It excluded every sequence beginning at the minimum possible `int`; for `{Integer.MIN_VALUE, Integer.MIN_VALUE + 1}`, it could return 0 instead of 2. The reviewer supplied the correction:
+   ```java
+   if (num == Integer.MIN_VALUE || !seen.contains(num - 1)) {
+   ```
+   I later explained the intuition in my own words: **`Integer.MIN_VALUE` is already the smallest `int`; there is no valid smaller `int` to look for.** Subtracting 1 wraps to `Integer.MAX_VALUE`, which is not a genuine predecessor. Because `||` short-circuits, the subtraction is not evaluated for `MIN_VALUE`.
 
-I also correctly reasoned that **removing `13` from a test containing `12` and `14` does not change the answer of 3**, because the separate sequence at the top of the `int` range still has length 3. This was my own follow-up conclusion after the example, not a hint supplied to me.
+3. **Insufficient maximum guard.** My next version used:
+   ```java
+   if (num != Integer.MAX_VALUE && seen.contains(num + count)) {
+   ```
+   This protects only when `num` is exactly MAX. A smaller `num` plus a growing `count` can still overflow. The reviewer explicitly provided:
+   ```java
+   if ((long) num + count <= Integer.MAX_VALUE && seen.contains(num + count)) {
+   ```
+   **Meaning:** First calculate the candidate as a `long` and verify that it is representable by an `int`. Only then perform the `HashSet` lookup. Java short-circuits the right side of `&&` when the boundary check fails. The `(long)` cast must occur **before** addition.
 
-### Counterexample illustrating both bounds and a missing middle number
+4. **Learning walkthrough, then an operator typo.** I asked for a complex example showing exactly why overflow matters. I understood that a value **strictly greater than** MAX cannot exist in an `int[]`; `Integer.MAX_VALUE` *itself* is valid and can appear. I briefly transcribed the guard with `>` instead of `<=` in an intermediate submission, so even `{1,2,3,4}` would incorrectly return 1. After the reviewer pointed this out, my final submission used `<=`. Do not count that operator correction as independent.
+
+### C. Boundary walkthrough I wanted to understand
+
+A deliberately mixed input, **without 13**, is:
 
 ```java
 int[] nums = {
@@ -226,37 +238,73 @@ int[] nums = {
 ```
 
 ```text
-Legitimate sequence A: MAX-2 -> MAX-1 -> MAX      length 3
-Legitimate sequence B: MIN -> MIN+1               length 2
-12 and 14 are not consecutive without 13.        length 1 each
-Correct longest sequence:                        3
+Valid sequences:
 
-Unsafe int arithmetic falsely joins:
-MAX-2 -> MAX-1 -> MAX -> MIN -> MIN+1             length 5 (wrong)
+MAX-2 -> MAX-1 -> MAX   : length 3
+MIN   -> MIN+1          : length 2
+12                       : length 1
+14                       : length 1
+
+Correct result: 3
+
+Wrong, overflow-joined "sequence":
+MAX-2 -> MAX-1 -> MAX -> MIN -> MIN+1  : false length 5
 ```
 
-At `num = MAX-2`, with `count = 3`, `(long) num + count` is `2147483648`, greater than `Integer.MAX_VALUE`. A pure `int` addition instead wraps to `Integer.MIN_VALUE`, which appears in the set and wrongly extends the sequence.
+Starting at `num = MAX - 2`, when `count = 3`:
+- `(long) num + count = 2147483648L`, which is **greater than MAX**. Stop; there is no representable next `int`.
+- Ordinary `int` addition `num + count` instead wraps to `MIN`. Because MIN is in the set, an unguarded lookup would falsely connect the positive and negative sequences.
 
-**Next check:** Confirm the overflow-safe fix in the actual Java submission and record elapsed time if known. Since guidance was required, a future spaced attempt at least 24 hours later is needed to establish fully independent mastery of boundaries and complexity. Don't infer independent mastery from a corrected implementation.
+**My own follow-up observation:** If the original illustration had included `12,13,14`, removing `13` would **still give answer 3**, because the `MAX-2,MAX-1,MAX` sequence alone has length 3. The reviewer confirmed this conclusion. That inference and my explanation of why MIN has no valid predecessor were my own understandings after the guided example.
 
-## 13. Revision #3 final corrected Java submission - December 27, 2026
-
-After discussing why `(long) num + count <= Integer.MAX_VALUE` is needed, I submitted the corrected `Solution_Practice_2026` code. One intermediate submission accidentally used `>` instead of `<=` and failed ordinary consecutive sequences; that reversed operator was identified during review and I corrected it in the last submission.
-
-The final submitted inner condition was:
+### D. Final method submitted in chat
 
 ```java
-if ((long) num + count <= Integer.MAX_VALUE && seen.contains(num + count)) {
-    count++;
-} else {
-    break;
+public int longestConsecutive(int[] nums) {
+    HashSet<Integer> seen = new HashSet<>();
+    int longest = 0;
+
+    if (nums == null) {
+        return 0;
+    }
+
+    for (int i = 0; i < nums.length; i++) {
+        seen.add(nums[i]);
+    }
+
+    for (int num : seen) {
+        if (num == Integer.MIN_VALUE || !seen.contains(num - 1)) {
+            int count = 1;
+
+            while (true) {
+                if ((long) num + count <= Integer.MAX_VALUE
+                        && seen.contains(num + count)) {
+                    count++;
+                } else {
+                    break;
+                }
+            }
+            longest = Math.max(longest, count);
+        }
+    }
+
+    return longest;
 }
 ```
 
-The surrounding code iterates distinct values with `for (int num : seen)`, recognizes `Integer.MIN_VALUE` as a start with `num == Integer.MIN_VALUE || !seen.contains(num - 1)`, and handles null/empty input.
+**Why O(n) expected time:** The set contains each distinct number once. We scan a sequence only at its true start, and each distinct number belongs to at most one scanned run. Average set operations are O(1); space is O(n). The `long` addition is safe here and avoids false adjacency across the signed-int wraparound.
 
-**Verification:** The assistant compiled a copy of the submitted Java method with OpenJDK 21 and ran 10 explicit test arrays plus null and 10,000 randomized arrays against an independent sorted-set reference implementation; all passed. The user's GitHub Java file was **not** changed or verified as pushed. The example `{6, 100, 4, 200, 1, 3, 2, 5, 7}` returns 7.
+**Actual Java verification:** A temporary copy of this submitted method was compiled with **OpenJDK 21** and tested using an independent `TreeSet`-based reference with safe long-valued predecessor comparisons. **10 explicit arrays, a null case, and 10,000 seeded randomized arrays passed**. The sample `main` input prints `7`. This is testing of a copy of the code in chat; it does **not** prove that `Solution_Practice_2026.java` has been pushed or that repository tests were run.
 
-**Complexity:** O(n) expected time and O(n) auxiliary space, because the distinct starts each scan a disjoint sequence.
+### E. Comparison with my 2017 archive (read only after revision #3 submission)
 
-**Assessment:** Revision #3 completed with independent algorithm recall and independently written initial implementation, then guided correction of duplicate-performance and integer-boundary issues. Correct final Java submitted, but not an end-to-end unaided solution. **Elapsed time still not recorded.** Schedule another independent attempt **no earlier than 24 hours after December 27, 2026**; focus on duplicate-work prevention and safe arithmetic without prompts.
+- [`LongestConsecutiveSequence_LC128_Linear_1.java`](LongestConsecutiveSequence_LC128_Linear_1.java): The preserved version uses a queue and a `visited` set, growing in both directions from each unseen value. The 2026 implementation instead scans forward only from sequence starts, without a queue. Its 2017 `current+1`/`current-1` operations do not explicitly guard `int` wraparound.
+- [`LongestConsecutiveSequence_LC128_EvenBetter_SpaceOptimized_2.java`](LongestConsecutiveSequence_LC128_EvenBetter_SpaceOptimized_2.java): The archived alternative removes numbers from the set as they are visited and grows both directions. It also modifies elements of its input array as it searches. The final 2026 method leaves the input intact and handles both integer boundaries explicitly.
+- [`HashtableApproach_DidNotRevise_3.java`](HashtableApproach_DidNotRevise_3.java): Another archived solution merges HashMap sequence lengths at the boundaries. It was **not independently reconstructed** in this revision. Don't interpret the existence of several 2017 methods as current 2026 mastery.
+
+### F. Next scheduled study activities - distinct revision types
+
+- **Markdown-note review:** Deliberately revisit this file, the diagrams, and especially the repeating duplicate-performance mistake and the two overflow checks. Suggested target: **December 28**. Mark the actual review date only when it happens; reading these notes is not coding revision #4.
+- **Coding revision #4:** Suggested **December 29-30**, or later, and **at least 24 full hours after the actual December 27 coding attempt**. Reconstruct Java without looking at this file immediately beforehand. If this file was reviewed a day or two earlier, record that notes exposure honestly. Aim for independent duplicate handling and boundary checks, correct on the first submission.
+
+**Outcome at end of December 27:** Final algorithm correct after guidance; independent core algorithm recall is strong, but complete independent mastery of duplicates and `int` overflow remains to be demonstrated on a later spaced attempt.
