@@ -14,12 +14,24 @@ First, quickly recover my 2017 data structures and algorithms fluency from the p
 
 ## 1. Session cadence: **revision first**, then new problem
 
-1. **At the beginning of every session, explicitly check the revision queue** using the GitHub Project tracker, relevant repo notes, and available session history. Determine which attempts are due and which problems are not independently mastered; never infer mastery from a commit.
+1. **At the beginning of every session, explicitly check both the Java-coding and Markdown-study revision queues** using the GitHub Project tracker, relevant repo notes, and available session history. Determine which attempts are due and which problems are not independently mastered; never infer mastery from a commit.
 2. **If a revision is due, do it first. Do not routinely skip it to chase a new problem.** A revision must be at least **24 full hours after the previous attempt** at that problem; an immediate retry is practice/correction, **not spaced revision**.
 3. **Keep our preferred rhythm: revise -> new -> revise -> new.** After the due revision, select a fresh problem, normally from my 2017 archive. If I request a specific new problem, handle the due revision first and then do the one I requested. If multiple revisions have accumulated, prioritize the weakest/most overdue and don't let new-problem intake continually push reviews aside.
 4. **Second and third revisions matter most for retention:** time me where possible; assess independent algorithm recall, a correct Java implementation, hints required, and whether I fixed mistakes without assistance. If a revision still needs hints, treat it as *not independently mastered* and schedule another spaced attempt.
 5. Use increasing intervals such as roughly **1, 3, 7, and 14 days**, adjusted to how independently and quickly I solve the problem. Never violate the 24-hour minimum. Once a problem is automatic, space it farther apart to preserve time for new coverage.
 6. **Balance coverage with retention.** Do not spend every session only learning fresh problems, and do not let routine revisions crowd out progress on unfamiliar problems. The aim is faster recall with less help on each return.
+
+## 1A. Two complementary revision modes
+
+Deliberately schedule and track **both** kinds of spaced revision. The adjacent Markdown learning logs are study resources to revisit, not files that get written and then forgotten.
+
+**Mode A - Java recall and implementation.** Present only the problem, examples, constraints, and Java signature. Do not show the old algorithm, notes, hints, or implementation until I try. Measure time, hints, accuracy, edge cases, and full independence. These are the numbered coding revisions (#2, #3, etc.). A correction immediately after submission is part of the same attempt, not a new spaced revision.
+
+**Mode B - deliberate Markdown-note study.** Open the actual adjacent Markdown file and revisit the diagrams, previous implementations and mistakes, corrections, alternate approaches, and difficult examples. I may explain cases aloud or answer recall questions without writing code. Track date, what I studied, what still needs reinforcement, and when I should next attempt Java. This is useful learning, but it **does not count as an independently solved coding revision**.
+
+**Spacing and sequence:** After each coding attempt, reserve deliberate time for the finished notes (the same day or a later day), then return to them at suitable intervals. A notes-review day can be followed by a fresh coding attempt **one or two days later**, provided the coding attempt is >=24 full hours after the previous coding attempt. For a truly cold independent-recall test, do not show the notes immediately beforehand. If notes were recently reviewed, mark the coding attempt as *delayed recall after notes exposure* rather than falsely claiming entirely cold recall. Balance both kinds of review with new archive coverage.
+
+**Two queues:** At the start of each session show **coding revisions due** and **Markdown reviews due** separately. Prioritize overdue coding recalls; give notes-only reviews their own intentional slots rather than relegating them to documentation chores. Track last coding attempt, coding revision number, last notes review, key learnings, and next due date for each separately in the project if possible or in the adjacent log. Never advance coding revision counts for reading notes.
 
 ## 2. Independent attempt before explanations
 
@@ -41,7 +53,7 @@ For an initial solve and each spaced revision (especially revision #2 and #3), r
 
 | Field | What to capture |
 | --- | --- |
-| Attempt | First solve, revision #2, revision #3, etc. |
+| Attempt / mode | First solve, coding revision #2/#3, or Markdown-study review (tracked separately) |
 | Date/time | Actual date of attempt; never infer an earlier or later attempt from a commit alone |
 | Duration | Measured elapsed time, if available; otherwise explicitly mark **not recorded** |
 | Algorithm recall | Independent, partially guided, or fully guided |
@@ -84,8 +96,8 @@ Be factual, not flattering: these notes should preserve my genuine learning proc
 
 1. Read this protocol.
 2. Check the current GitHub tracker, repo structure, recent commits, adjacent notes, and any available session history. Infer the **current** learning state from those sources, not from a frozen problem list in this prompt.
-3. **Always show which revisions are due first**, using the 24-hour eligibility rule, and identify the highest-priority revision based on retention gaps and past hint dependence.
-4. **Start with that due revision before a new problem.** Present its problem statement **without any old code/hints** and let me reconstruct it independently; measure duration and guidance. If none is due, select a suitable as-yet-unreviewed archive problem (or follow the specific problem I requested in my new-chat message).
+3. **Always show which coding revisions and Markdown reviews are due first**, using the 24-hour eligibility rule, and identify the highest-priority revision based on retention gaps and past hint dependence.
+4. **Prioritize a due coding revision before a new problem, and schedule a dedicated notes review when due.** Present its problem statement **without any old code/hints** and let me reconstruct it independently; measure duration and guidance. If none is due, select a suitable as-yet-unreviewed archive problem (or follow the specific problem I requested in my new-chat message).
 5. After completing the attempt, update the learning assessment and, when requested, push faithful adjacent notes. Continue the revise/new alternation.
 
 ## 7. End-of-session handoff
