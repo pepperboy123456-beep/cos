@@ -160,38 +160,7 @@ Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
 
 ### Final submitted implementation (December 27)
 
-```java
-public int[][] merge(int[][] intervals) {
-    ArrayList<int[]> tempOutput = new ArrayList<>();
-
-    Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
-
-    int start = intervals[0][0];
-    int end = intervals[0][1];
-
-    for (int i = 1; i < intervals.length; i++) {
-        if (intervals[i][0] <= end) {
-            end = Math.max(intervals[i][1], end);
-        } else {
-            int[] out = new int[2];
-            out[0] = start;
-            out[1] = end;
-            tempOutput.add(out);
-
-            start = intervals[i][0];
-            end = intervals[i][1];
-        }
-    }
-
-    int[] out = new int[2];
-    out[0] = start;
-    out[1] = end;
-    tempOutput.add(out);
-
-    int[][] output = tempOutput.toArray(new int[tempOutput.size()][]);
-    return output;
-}
-```
+**Full Java source:** [`Solution_2026.java`](Solution_2026.java). The important merge invariant, missing-final-emission bug, and small fixes are described above; no duplicate method is needed in these notes.
 
 **Assessment:** Correct on LC 56's specified nonempty input; the algorithm does not require further changes. The final code was submitted in chat and compiled there by the assistant; the user normally pushes their own Java files.
 
