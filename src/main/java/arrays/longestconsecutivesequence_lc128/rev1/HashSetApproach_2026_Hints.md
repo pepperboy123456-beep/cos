@@ -260,38 +260,7 @@ Starting at `num = MAX - 2`, when `count = 3`:
 
 ### D. Final method submitted in chat and pushed as `Solution_2026.java`
 
-```java
-public int longestConsecutive(int[] nums) {
-    HashSet<Integer> seen = new HashSet<>();
-    int longest = 0;
-
-    if (nums == null) {
-        return 0;
-    }
-
-    for (int i = 0; i < nums.length; i++) {
-        seen.add(nums[i]);
-    }
-
-    for (int num : seen) {
-        if (num == Integer.MIN_VALUE || !seen.contains(num - 1)) {
-            int count = 1;
-
-            while (true) {
-                if ((long) num + count <= Integer.MAX_VALUE
-                        && seen.contains(num + count)) {
-                    count++;
-                } else {
-                    break;
-                }
-            }
-            longest = Math.max(longest, count);
-        }
-    }
-
-    return longest;
-}
-```
+**Full source:** [`Solution_2026.java`](Solution_2026.java). The actual boundary guards and edits are documented in the short snippets above; do not duplicate the entire method here.
 
 **Why O(n) expected time:** The set contains each distinct number once. We scan a sequence only at its true start, and each distinct number belongs to at most one scanned run. Average set operations are O(1); space is O(n). The `long` addition is safe here and avoids false adjacency across the signed-int wraparound.
 
