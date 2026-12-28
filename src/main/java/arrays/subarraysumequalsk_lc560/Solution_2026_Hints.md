@@ -149,26 +149,7 @@ The empty prefix has sum 0 and exists once. This allows `running == k` to contri
 
 ## 5. Final Java implementation I submitted on December 28
 
-```java
-public int subarraySum(int[] nums, int k) {
-    Hashtable<Integer, Integer> table = new Hashtable<>();
-    table.put(0, 1);
-    int results = 0;
-
-    int running = 0;
-    for (int i = 0; i < nums.length; i++) {
-        running += nums[i];
-
-        int surplus = running - k;
-        if (table.containsKey(surplus)) {
-            results += table.get(surplus);
-        }
-
-        table.put(running, table.getOrDefault(running, 0) + 1);
-    }
-    return results;
-}
-```
+**Full source:** [`Solution_2026.java`](Solution_2026.java), pushed to `main` by me on December 28. The notes preserve the reasoning and exact corrections above, **without duplicating the method**.
 
 **Status:** This is the user's own implementation, **not an assistant rewrite**. Verified on GitHub `main` on December 28, 2026. The Java file was pushed by the user, without assistant changes.
 
