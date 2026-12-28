@@ -15,6 +15,11 @@ implementation links. Filter by Topic to focus on one area. The project is
 public to read; editing requires write access.
 
 All entries start Unreviewed; adding a solution does not count as reviewing it.
+
+For interview-prep learning logs, follow [DSA_SESSION_START.md](DSA_SESSION_START.md):
+keep full implementations in `.java` files, **never duplicate full methods/classes
+in Markdown notes**; link to Java and use only minimal mistake-specific snippets
+or diffs.
 Review dates are manual, not automatic reminders. The [tracker guide and linked
 problem directory](TRACKER.md) explain the statuses. Progress lives only in the
 GitHub Project, not in a second Markdown status table.
