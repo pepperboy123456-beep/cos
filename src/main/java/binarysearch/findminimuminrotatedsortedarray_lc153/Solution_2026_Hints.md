@@ -30,26 +30,12 @@ I had **not** yet worked out a reliable general condition for choosing the half,
 
 ### My first submitted code - actual problems
 
-The key portion was:
+The critical incorrect lines in my draft were:
 
 ```java
-while (low < high) {
-    int mid = (low + high) / 2;
-    if (a[low] < a[high]) {
-        if (a[low] > a[low - 1]) {
-            return a[low];
-        } else {
-            high = low - 1;
-        }
-    } else {
-        if (a[low] < a[mid]) {
-            low = mid + 1;
-        } else {
-            high = mid - 1;
-        }
-    }
-}
-return 0;
+if (a[low] > a[low - 1]) // invalid when low == 0
+high = mid - 1;         // can discard the minimum
+return 0;               // invalid fallback
 ```
 
 Actual issues:
@@ -106,29 +92,7 @@ Two fixes were given explicitly:
 + return a[low];
 ```
 
-The corrected final code, as pushed by me on December 25:
-
-```java
-public int findMin(int[] a) {
-    int low = 0;
-    int high = a.length - 1;
-
-    while (low < high) {
-        if (a[low] < a[high]) {
-            return a[low];
-        } else {
-            int mid = (low + high) / 2;
-
-            if (a[low] <= a[mid]) {
-                low = mid + 1;
-            } else {
-                high = mid;
-            }
-        }
-    }
-    return a[low];
-}
-```
+The corrected final code was pushed on December 25; see the adjacent [`Solution_2026.java`](Solution_2026.java) rather than duplicating the implementation here.
 
 **Correctness invariant:** The true minimum remains in the inclusive candidate interval `[low, high]`. Either the range is sorted and its first value is the answer, or we shrink the interval without losing the minimum.
 
