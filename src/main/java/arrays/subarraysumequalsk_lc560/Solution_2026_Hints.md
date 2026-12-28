@@ -96,18 +96,10 @@ At endpoint index 3:
 
 ## 4. My first Java draft: central algorithm correct, two mistakes
 
-I wrote the main loop myself, using `Hashtable<Integer, Integer>`:
+I wrote the main loop myself, using `Hashtable<Integer, Integer>`. The essential idea was to look up the required prefix `running - k`, add its frequency, and then record the current running sum. My specific API mistake was:
 
 ```java
-int running = 0;
-for (int i = 0; i < nums.length; i++) {
-    running += nums[i];
-    int surplus = running - k;
-    if (table.contains(surplus)) {
-        results += table.get(surplus);
-    }
-    table.put(running, table.getOrDefault(running, 0) + 1);
-}
+if (table.contains(surplus)) { // checks VALUES, not keys
 ```
 
 **What I got right:** cumulative sum, the `running - k` lookup, frequency accumulation, processing each end, and **looking up before recording the current prefix**. These were part of my own submitted Java after hints about the algorithm.
