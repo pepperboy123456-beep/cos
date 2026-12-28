@@ -71,6 +71,8 @@ The reference style is [ThreeSum_2026_Hints.md](src/main/java/arrays/threesum_lc
 
 For each practiced problem, create or update an adjacent Markdown file, usually `<JavaClassName>_Hints.md`, or use an already established consolidated notes file when multiple approaches are involved. **Prefer updating an existing file rather than creating duplicates.** Preserve earlier revisions and my original reasoning.
 
+**No full implementations in Markdown - ever.** The `.java` file is the single source of truth for complete methods and classes. **Never paste a full Java solution, full method, or complete implementation into a `_Hints.md` learning log**, even as an example of a prior attempt. Link to the actual `.java` file instead. Use **only short, targeted code snippets or minimal diffs** when needed to explain a specific bug, boundary condition, or insight. Keep notes focused on my reasoning, actual mistakes, progressive hints, diagrams, complexity, and spaced-revision history. Do not bloat them with repeated source code.
+
 Include, where applicable:
 
 1. What I independently thought of **before** any hint.
