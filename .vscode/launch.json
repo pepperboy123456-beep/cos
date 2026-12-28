@@ -5,6 +5,13 @@
             "type": "java",
             "name": "Solution_2026",
             "request": "launch",
+            "mainClass": "arrays.subarraysumequalsk_lc560.Solution_2026",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "Solution_2026",
+            "request": "launch",
             "mainClass": "arrays.containerwithmostwater_lc11.rev1.Solution_2026",
             "projectName": "com.example-cos"
         },
