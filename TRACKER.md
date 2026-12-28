@@ -8,6 +8,10 @@ Java examples and utilities are included too.
 The GitHub Project is the live source of review progress. This file keeps the
 instructions and linked problem directory, not a second copy of statuses or dates.
 
+For adjacent DSA `_Hints.md` learning logs, follow [DSA_SESSION_START.md](DSA_SESSION_START.md):
+**never copy complete Java implementations into Markdown**. Link to the `.java`
+source and include only concise snippets/diffs needed to explain mistakes.
+
 ## How to update
 
 1. Sign in to GitHub as the project owner and open the editable review table.
