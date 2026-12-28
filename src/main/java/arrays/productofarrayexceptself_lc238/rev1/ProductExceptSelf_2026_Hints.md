@@ -36,19 +36,7 @@ Empty-side products are 1, so left[0] = 1 and right[n-1] = 1.
 
 ### Actual first 2026 Java implementation
 
-I wrote [`Solution2026.java`](Solution2026.java). Its two scans and final combination are:
-
-```java
-for (int i = 0; i < a.length - 1; i++) {
-    left[i + 1] = left[i] * a[i];
-}
-for (int i = a.length - 1; i > 0; i--) {
-    right[i - 1] = right[i] * a[i];
-}
-for (int i = 0; i < a.length; i++) {
-    output[i] = left[i] * right[i];
-}
-```
+I wrote [`Solution2026.java`](Solution2026.java), using separate left and right product arrays and then combining them elementwise. The complete loops belong in the linked Java file; the key invariant is `output[i] = left[i] * right[i]`.
 
 The file initializes both left and right arrays with 1 before these loops and allocates output separately. The final two-array implementation was confirmed correct in our December 23 conversation.
 
@@ -75,22 +63,7 @@ At i = 2: left[2] = 1*2 = 2; right[2] = 4;
 
 **My independent implementation after that suggestion:** I wrote [`Solution2026Optimized.java`](Solution2026Optimized.java) myself, using the output array for left products and a variable named `productToTheRight`. The assistant confirmed the resulting O(n)-time, O(1)-auxiliary-space approach.
 
-These are the relevant loops from the **actual pushed code**, not generic replacement code:
-
-```java
-int[] output = new int[a.length];
-Arrays.fill(output, 1);
-
-for (int i = 1; i < a.length; i++) {
-    output[i] = output[i - 1] * a[i - 1];
-}
-
-int productToTheRight = 1;
-for (int i = a.length - 2; i >= 0; i--) {
-    productToTheRight = productToTheRight * a[i + 1];
-    output[i] = output[i] * productToTheRight;
-}
-```
+The optimized implementation in the linked Java file reuses the output array for left-prefix products, then multiplies in the right-hand product carried in `productToTheRight`. The important difference is **O(1) extra working space**, not a second copy of the full loops.
 
 ### Diagram: optimized right-to-left pass
 
