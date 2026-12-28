@@ -3,7 +3,7 @@
 **Problem:** Count nonempty contiguous subarrays whose elements sum to `k`.  
 **First attempt:** December 21, 2026 (previously discussed with guidance).  
 **Coding revision #2:** December 28, 2026; more than 24 hours after the first attempt.  
-**Latest user-submitted code:** `Solution_2026.java`, shared in chat on December 28. **Not yet verified as pushed to GitHub.**  
+**Latest user-submitted code:** [`Solution_2026.java`](Solution_2026.java), shared in chat and **pushed to `main` on December 28, 2026** (commit `8d59316f`). The GitHub version was verified after the push; the assistant did not edit the Java file.  
 **Revision outcome:** Correct final Java implementation **after conceptual hints and two guided corrections**. **Not independently mastered end to end.**  
 **Elapsed time:** Not recorded.  
 **Complexity:** O(n) expected time, O(n) space.  
@@ -170,13 +170,36 @@ public int subarraySum(int[] nums, int k) {
 }
 ```
 
-**Status:** This is the user's chat-submitted method, **not an assistant rewrite**. The user normally pushes their own Java source; do not claim the code is present on GitHub until verified.
+**Status:** This is the user's own implementation, **not an assistant rewrite**. Verified on GitHub `main` on December 28, 2026. The Java file was pushed by the user, without assistant changes.
 
 ### The invariant and correctness argument
 
 At the start of each iteration, the table contains frequencies of **all prefix sums from before the current element**, including the empty prefix. After updating `running`, every matching earlier prefix `running - k` identifies one valid contiguous subarray ending here. Add the entire frequency, then store the new running sum for future endpoints.
 
 **Why lookup before insertion?** A subarray must be nonempty. In particular for `k = 0`, inserting the current prefix first could count the current prefix paired with itself, an invalid length-zero subarray.
+
+### Follow-up question I asked after submitting correct Java: does order actually matter?
+
+I suspected it might not. After an explicit counterexample, I reformulated the idea in my own words: **"is it because you otherwise also include the current number in the combinations to remove?"** This was a post-solution understanding, not a new independent discovery.
+
+More precisely, inserting the current prefix before searching lets us subtract **the entire prefix, including the current element**, from itself. That invents an empty subarray:
+
+```text
+nums = [0], k = 0
+
+Initially: table = {0:1}    // empty prefix
+At index 0: running = 0
+
+WRONG order: insert running first -> table = {0:2}
+             lookup surplus=0 -> adds 2, but there is only 1 nonempty subarray.
+
+RIGHT order: lookup surplus=0 -> adds 1 ([0]);
+             then insert running for future endpoints.
+```
+
+An even starker case is `nums = [3, 4], k = 0`: inserting before lookup would fabricate `3 - 3 = 0` and `7 - 7 = 0` despite **no nonempty zero-sum subarray**.
+
+**Rule to remember:** At the point of lookup, the frequency table contains **only earlier prefixes**; the current prefix becomes available for *future* endpoints. The order is necessary when `k = 0`. When `k != 0`, the newly inserted running sum cannot equal `running - k`, so this specific false self-match does not arise.
 
 **Time:** O(n) expected; each iteration performs expected O(1) table work.  
 **Space:** O(n) in the worst case for distinct prefix sums.  
