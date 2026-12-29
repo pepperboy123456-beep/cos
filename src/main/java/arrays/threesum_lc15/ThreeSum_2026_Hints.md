@@ -202,6 +202,23 @@ Another equally valid pattern is to **move both pointers first**, then compare w
 
 **Next:** Delayed **cold Java** attempt, at least 24 hours after the previous Java coding attempt, **without reading this note immediately beforehand**. Track speed, hints and first-submission correctness. Today's notes-only review does not advance any coding revision number.
 
+### Why `Collections.sort(result)` matters in the hash-table solution
+
+During the December 29 review I asked why we sort each three-element result. Different `i, j, k` choices can discover the **same three values in different orders**. Java compares `List<Integer>` objects **in element order**, so `[-1,2,-1]` and `[-1,-1,2]` are unequal and would both survive in `HashSet<List<Integer>>`. Sorting each triplet first canonicalizes both to `[-1,-1,2]`, so the set can detect duplicates.
+
+```text
+Hash-table approach (original input not sorted):
+  [-1, 2, -1]  -> sort -> [-1, -1, 2]
+  [-1, -1, 2]  -> sort -> [-1, -1, 2]
+  Both have the same canonical list key -> one result.
+
+Sorted two-pointer approach:
+  Arrays.sort(input) already guarantees a[i] <= a[left] <= a[right].
+  No per-triplet Collections.sort needed; skip duplicate pointer values instead.
+```
+
+**Distinction:** `Collections.sort(result)` standardizes triplet order; the `HashSet` actually removes duplicates. Sorting alone does **not** deduplicate output.
+
 ## 7. Follow-up code review and corrected bounds - December 29, 2026
 
 After the notes-only exercise, I opened both existing Java implementations, reviewed their loop bounds, and **pushed changes myself**. These edits occurred **after reviewing explanations and source**, so they are **not** a cold Java coding revision and do **not** establish independent delayed mastery.
