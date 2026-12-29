@@ -201,3 +201,16 @@ Another equally valid pattern is to **move both pointers first**, then compare w
 - **Assessment:** Strong conceptual recall of both techniques; loop details and precise duplicate skipping still need independent Java verification. **Not independently mastered end-to-end.**
 
 **Next:** Delayed **cold Java** attempt, at least 24 hours after the previous Java coding attempt, **without reading this note immediately beforehand**. Track speed, hints and first-submission correctness. Today's notes-only review does not advance any coding revision number.
+
+## 7. Follow-up code review and corrected bounds - December 29, 2026
+
+After the notes-only exercise, I opened both existing Java implementations, reviewed their loop bounds, and **pushed changes myself**. These edits occurred **after reviewing explanations and source**, so they are **not** a cold Java coding revision and do **not** establish independent delayed mastery.
+
+- **Hash-table solution** [`Solution1_2026.java`](Solution1_2026.java): The old bounds (`i < n`, `j < n`) were already **correct**, because the inner loop cannot run when `i = n-1`, and `loc > j` cannot succeed when `j = n-1`. I explicitly asked why they were valid, then tightened them to `i < n-2` and `j < n-1` to avoid pointless pairs. Remember: `i < j < k < n`.
+- **Two-pointer solution** [`Solution2_2026.java`](Solution2_2026.java): I revised the outer bound first to `i < n-1`, then to the tight `i < n-2` after review. No logic bug in the wider bounds; they only caused extra, useless iterations. I kept the `while` loops that skip matching neighboring left/right values **after a found triplet**, followed by one final `left++` and `right--`. Simple single-step moves alone can repeat the same values.
+- **Key distinction I articulated:** The pair + lookup approach needs a `HashSet` of sorted triplets to deduplicate; the sorted two-pointer approach does not, because duplicate values are skipped during the scan.
+- **Pushed source verification:** Both files now contain the tightened bounds and correct deduplication logic. Both are O(n²) expected/worst-case scan time respectively; the hash solution uses extra storage for keys/deduplication, whereas two pointers need no separate deduplication set.
+- **Optional cleanup left untouched:** Unused imports in both Java files; a commented `break` in the hash solution. No correctness reason to edit them.
+- **Outcome:** Stronger understanding of why both original and tightened bounds are correct, and why skipping duplicate neighbors requires `while`, not a single unconditional step. **Independent end-to-end Java mastery still untested today.** Duration not recorded.
+
+**Next:** Delayed Java reconstruction without reviewing these notes or files directly beforehand. Track whether the loop bounds, skipping repeated `i`, and skipping `left`/`right` after a match all come back without hints.
