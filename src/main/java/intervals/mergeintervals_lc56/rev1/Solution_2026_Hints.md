@@ -1,25 +1,25 @@
 # LC 56 - Merge Intervals: 2026 Study Notes
 
 **First 2026 attempt:** Began December 25, 2026; final corrected implementation submitted in chat December 27, 2026.  
-**New Java class:** `Solution_2026.java` (provided in chat; **not yet pushed to GitHub** as of this notes commit).  
+**Current Java:** [`Solution_2026.java`](Solution_2026.java) (December 27 implementation, now verified on GitHub `main`; the user pushes their own Java).  
 **2017 versions:** [Practice.java](Practice.java), [UsingSorting.java](UsingSorting.java), [TLE_NoSorting_UsingTempLinkedList.java](TLE_NoSorting_UsingTempLinkedList.java).  
-**Learning outcome:** Algorithm understood and correct Java implementation produced **with guidance**. **Not an independently mastered first solve.**  
+**Learning outcome:** Initial correct solution required guidance; on December 29 I independently recalled sorting and the rolling merged interval, but **the touching-endpoint boundary was prompted before coding**. Still not independently mastered.  
 **Elapsed solution time:** Not recorded. Work was spread across multiple sessions, so do not infer a time from the chat timestamps.  
-**Next revision:** No earlier than **24 full hours after the December 27 attempt**, target December 28 or later. Do not open this file or either year's code before the fresh attempt.
+**Current revision:** Spaced Java revision started **December 29** (conceptual recall complete; **Java implementation not yet submitted**). This attempt is more than 24 hours after the December 27 submission. Track coding outcome, hint dependence and duration when the code arrives. Do not mark this revision completed yet.
 
 ## 1. Problem and examples
 
 Given unsorted closed intervals `[start, end]`, merge overlapping intervals. Touching endpoints **do** overlap. Constraints for LC 56 include at least one interval, so initialization from `intervals[0]` is valid.
 
 ```text
-[[1,3], [2,6], [8,10], [15,19], [7,18]]
-  -> [[1,6], [7,19]]
+[[14,17], [3,7], [6,11], [22,25], [17,19]]
+  -> [[3,11], [14,19], [22,25]]
 
-[[1,4], [4,5]]
-  -> [[1,5]]
+[[6,9], [9,13]]
+  -> [[6,13]]
 
-[[1,10], [2,3], [4,5]]
-  -> [[1,10]]
+[[2,16], [5,8], [10,12]]
+  -> [[2,16]]
 ```
 
 ## 2. Initial independently proposed idea - coordinate coverage array
@@ -96,6 +96,28 @@ I correctly answered a follow-up about nested intervals: for `[1,10], [2,3], [4,
 
 The assistant also supplied Java API guidance for using an `ArrayList<int[]>` for unknown output length and `toArray(new int[result.size()][])`. This was requested implementation help, not independent API recall.
 
+### Critical overlap boundary - reinforced December 29, before coding
+
+For **closed** intervals, a next interval whose start **equals** the current merged end still overlaps at that endpoint. The test is therefore:
+
+```java
+if (intervals[i][0] <= end) { // NOT strictly <
+    // Merge with the current interval.
+}
+```
+
+```text
+Current merged interval: [6, 13]
+Next interval:           [13, 18]
+Shared endpoint: 13 -> overlap; merged result is [6, 18]
+
+Current: [6, 13]
+Next:    [14, 18]
+Gap between 13 and 14 -> do NOT merge
+```
+
+**Attribution for December 29 spaced recall:** I independently explained sorting by start, maintaining a running `start`/`end`, comparing the next start with the **merged** end, and extending the end via `max`. But I initially used **strict `<`**, without recalling that touching endpoints count as overlapping. The assistant explicitly supplied `<=` with a touching-interval example **before my Java revision implementation**; I then asked for this exact correction to be recorded. **This is a boundary hint received, not a fully unaided solve.** The correct condition already existed in my older pushed December 27 implementation; remembering it now was not automatic.
+
 ### Core method
 
 Sort by the first endpoint. Track the current merged `start` and `end`.
@@ -162,9 +184,9 @@ Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
 
 **Full Java source:** [`Solution_2026.java`](Solution_2026.java). The important merge invariant, missing-final-emission bug, and small fixes are described above; no duplicate method is needed in these notes.
 
-**Assessment:** Correct on LC 56's specified nonempty input; the algorithm does not require further changes. The final code was submitted in chat and compiled there by the assistant; the user normally pushes their own Java files.
+**Assessment of December 27 solution:** Correct on LC 56's specified nonempty input; it was submitted in chat, checked in an isolated Java test harness (see Section 6), and is now **pushed and verified** on `main`. The user normally pushes their own Java files. This is **separate** from the still-in-progress December 29 coding revision.
 
-Optional cleanup only: remove unused `Collections`, `Comparator`, and `List` imports. The current method sorts its input array **in place**, which is permitted here but worth noting.
+Optional cleanup only: remove unused `Collections`, `Comparator`, and `List` imports from the **currently pushed** Java file. The method sorts its input array **in place**, which is permitted here but worth noting.
 
 ## 5. Complexity - include Java implementation details
 
@@ -206,14 +228,14 @@ Unlike the 2017 `Practice.java`, the 2026 method follows LeetCode's modern `int[
 
 **Important:** The final 2026 algorithm was partly guided through counterexamples and the exact sort API. Similarity to the preserved 2017 solution does not prove independent recall.
 
-## 8. Next spaced revision - prove independent mastery
+## 8. December 29 spaced revision - in progress, not yet a submitted Java attempt
 
-**First revision:** Target **December 28 or later**, and in all cases **at least 24 full hours after the actual December 27 attempt**.
+**Mode A (Java recall):** More than 24 hours after the December 27 implementation. On December 29, before opening the previous Java code, I **independently recalled** sorting by start, tracking the current merged start/end, taking the maximum end on overlap, and beginning a new interval when there is a gap. I initially proposed a **strict** start-versus-end comparison. The reviewer explicitly explained that `<=` is required for intervals touching at an endpoint; I asked to record that hint. **No new Java implementation has been submitted as of this update.**
 
-- Without reading any code or notes, state how to solve the problem and implement using `int[][]` in Java.
-- Independently decide how to sort, what interval state to maintain, and when to output a finished interval. In particular, remember the **final interval** without prompting.
-- Test nesting, touching endpoints, adjacent but non-overlapping intervals, and a single interval.
-- Record actual duration, hints requested, whether bugs were fixed after review, and time/space complexities.
-- Count independent mastery only if the approach and correct code are reconstructed unaided after the delay.
+**Already revealed in this attempt:** The inclusive `<=` boundary and reminder to emit the final merged interval. These were **pre-code hints**, so a later correct first submission should not be labeled fully independent. Do not expose any further saved Java code or previous solution before the user implements it.
 
-**Current status:** Archive LC 56 covered; initial solution correct after coaching, but spaced independent mastery remains unverified.
+**Fresh example policy:** Use unfamiliar interval values in future recall prompts, to avoid recognition from the archived examples. Historical tests in earlier sections document the earlier attempts, not reusable test prompts.
+
+**What to record when code arrives:** Actual elapsed time (or **not recorded**); which parts were reconstructed without help; the pre-code boundary/final-output reminders; any after-submission corrections; first-submission correctness, complexities and next due date. A delayed unprompted implementation after at least 24 hours will be needed to demonstrate fully independent mastery.
+
+**Current status:** Archive LC56 covered; December 29 spaced coding revision **underway** with correct core algorithm recalled but **boundary guidance provided**. Neither full coding correctness nor independent mastery can be asserted for this revision yet.
