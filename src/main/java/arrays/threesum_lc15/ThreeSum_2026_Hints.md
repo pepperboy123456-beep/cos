@@ -1,6 +1,7 @@
 # LC 15 - 3Sum: 2026 Revision Notes
 
-**Latest revision:** December 24-25, 2026  
+**Latest Markdown-study revision and code review:** December 29, 2026  
+**Previous coding attempts:** December 24-25, 2026 (latest coding revision; not independently mastered)  
 **Files:** [Solution1_2026.java](Solution1_2026.java) (hash table), [Solution2_2026.java](Solution2_2026.java) (sort + two pointers)  
 **Revision status:** Both approaches recalled and implemented; duplicate handling needed guidance. **Not yet independently mastered.**  
 **Time to solve:** Not measured.  
