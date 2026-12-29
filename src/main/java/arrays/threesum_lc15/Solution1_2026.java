@@ -31,14 +31,8 @@ public class Solution1_2026 {
             table.put(a[i], i);
         }
 
-        for(int i=0;i<a.length;i++) {
-            // if(i < (a.length-1)) {
-            //     while(a[i] == a[i+1]) {
-            //         i++;
-            //     }
-            // }
-
-            for(int j=i+1;j<a.length;j++) {
+        for(int i=0;i<a.length-2;i++) {
+            for(int j=i+1;j<a.length-1;j++) {
                 int key = -(a[i] + a[j]);
 
                 int loc = table.getOrDefault(key, -1);
