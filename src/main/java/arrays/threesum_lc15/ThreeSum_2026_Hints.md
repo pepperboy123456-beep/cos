@@ -1,234 +1,165 @@
-# LC 15 - 3Sum: 2026 Revision Notes
+# LC 15 - 3Sum | Java revision notes
 
-**Latest Markdown-study revision and code review:** December 29, 2026  
-**Previous coding attempts:** December 24-25, 2026 (latest coding revision; not independently mastered)  
-**Files:** [Solution1_2026.java](Solution1_2026.java) (hash table), [Solution2_2026.java](Solution2_2026.java) (sort + two pointers)  
-**Revision status:** Both approaches recalled and implemented; duplicate handling needed guidance. **Not yet independently mastered.**  
-**Time to solve:** Not measured.  
-**Next spaced attempt:** At least one full day after this attempt (December 26 or later if the last attempt was December 25).
+**Last Markdown-study review:** December 29, 2026 (active recall, followed by source review).  
+**Java practice:** December 24-25, 2026; existing implementations edited and pushed on **December 29** after guidance. The December 29 edits were **not** a new cold/spaced coding attempt.  
+**Mastery:** Both approaches recalled conceptually; guided corrections to duplicate handling and loop details mean **independent end-to-end mastery is not yet verified**.  
+**Time to solution:** Not measured.  
+**Source of truth:** [`Solution1_2026.java`](Solution1_2026.java) (hash table) and [`Solution2_2026.java`](Solution2_2026.java) (sorted two pointers). Complete Java methods belong in these files, not in this log.
 
-## 1. What I recalled independently
+## Problem and examples
 
-I could explain **two O(n²) approaches from memory**, without opening the older code:
-
-1. For each ordered pair of indices `i < j`, look up the necessary third value in a hash table, with its index strictly after `j`.
-2. Sort, fix one value at `i`, and move `left` and `right` depending on the three-number sum.
-
-The tricky part wasn't finding a sum of zero. It was ensuring that each **triplet of values** appears only once, while still allowing repeated values at **different indices** (such as `[-1, -1, 2]`).
-
----
-
-## 2. Solution 1 - Hash table + two loops
-
-**Current file:** `Solution1_2026.java`
-
-### Algorithm
-
-- Build `Hashtable<Integer,Integer>` mapping each number to its **last** index.
-- For each `i` and each `j > i`, compute `key = -(a[i] + a[j])`.
-- Accept a candidate only if `table.getOrDefault(key, -1) > j`. Thus its indices obey `i < j < k`.
-- Sort the three values in the candidate triplet; add it to `HashSet<List<Integer>> seen` and to `output` only if new.
-
-Storing the **last** index is sufficient: if any occurrence of `key` comes after `j`, the last occurrence also comes after `j`.
-
-### What I got wrong during this revision
-
-**1. An early `break`:** My first version stopped the inner `j` loop after the first match for a fixed `i`. That drops other valid answers. For `[-2, 0, 1, 1, 2]`, both `[-2, 0, 2]` and `[-2, 1, 1]` are valid. **I removed the `break`.**
-
-**2. Confusing unique index triples with unique value triples:** The condition `k > j` avoids reusing indices, but duplicate values at different indices can still produce identical answers. For `[-1, -1, 0, 1, 1]`, `[-1, 0, 1]` must appear just once.
-
-**3. Duplicate detection - I needed a hint to use a HashSet:** I independently proposed sorting each triplet and checking `output.contains(result)` to avoid duplicate answers. I **did not independently think of using a HashSet**. The review pointed out that `LinkedList.contains` scans the previous results and **explicitly suggested `HashSet<List<Integer>>`** for expected O(1) duplicate checks. After that hint, I understood the difference and implemented the set-based approach. **Record this as a hint received, not independent discovery.**
-
-**4. Forgot to add to `output`:** One draft called `seen.add(result)` but forgot `output.add(result)`. The actual output list stayed empty.
-
-My final version uses:
-```java
-Collections.sort(result);
-if (!seen.contains(result)) {
-    seen.add(result);
-    output.add(result);
-}
-```
-Or, equivalently and more concisely:
-```java
-Collections.sort(result);
-if (seen.add(result)) {
-    output.add(result);
-}
-```
-
-### Complexity
-
-- **Time:** O(n²) expected for pairs, hash lookups, and deduplication; sorting three elements is constant work.
-- **Space:** O(n) for the lookup table, plus up to O(n²) for unique triplets and the deduplication set.
-- **Boundary note:** `-(a[i] + a[j])` can overflow `int` for extreme values. This is an optional robustness fix not yet made to the saved code.
-
----
-
-## 3. Solution 2 - Sort + two pointers (preferred interview version)
-
-**Current file:** `Solution2_2026.java`
-
-Sort `a` first. For each fixed index `i`, start `left = i + 1` and `right = a.length - 1`.
-
-- Sum too small? `left++` to try a larger value.
-- Sum too large? `right--` to try a smaller value.
-- Sum zero? Record the triplet **once**, skip any repeated values at `left` and `right`, then move both pointers inward.
-
-Unlike the hash approach, the sorted array lets us **prevent duplicates while scanning**, without storing a separate `HashSet` of triplets.
-
-### Diagram A - Why skipping duplicate `i` does not lose `[-1, -1, 2]`
+Given an integer array, find all **unique triplets of values** that add up to zero, choosing three **distinct indices**.
 
 ```text
-index:     0    1    2    3    4
-value:    -1   -1    0    1    2
-           i    L              R     (i = 0)
+[-1, 0, 1, 2, -1, -4]  ->  [[-1, -1, 2], [-1, 0, 1]]
+[0, 0, 0, 0]           ->  [[0, 0, 0]]
+[1, 2, 3]              ->  []
 ```
 
-- At `i = 0`, the duplicate check is false because `i > 0` is false.
-- `left = 1` legitimately points to the **second -1** and `right = 4` points to `2`.
-- `-1 + -1 + 2 = 0`: **record `[-1, -1, 2]`**.
-- Only **later**, when the outer loop reaches `i = 1`, do we skip that second `-1` *as the fixed `i`*.
+There are two separate requirements:
+
+1. **Index validity:** The selected elements must come from different positions (`i < j < k` is one convenient order).
+2. **Unique value triples:** Different valid index combinations must not cause the same three values to appear twice in the output.
+
+**The December 29 loop-bound change does not replace value deduplication.** For `[-1,-1,0,1,1]`, valid triples of indices `(0,2,3)` and `(1,2,4)` both obey `i < j < k` and even the *tightened* outer-loop bounds. Both represent the single output value triplet `[-1,0,1]`.
+
+## 1. Hash-table approach | Solution1_2026.java
+
+### Current algorithm
+
+- Build `Hashtable<Integer,Integer>` from **value -> last index**. Later occurrences overwrite earlier ones.
+- Visit pairs `i < j`; compute the needed third value `key = -(a[i] + a[j])`.
+- Look up the last position `loc` of `key`. Accept it only if `loc > j`, so all three indices are distinct and ordered.
+- Form the three-element result, **sort that result**, and insert it only if its canonical list has not already been seen in `HashSet<List<Integer>>`.
+
+**Why only the last index is enough:** If *any* occurrence of a needed value is after `j`, the **last** occurrence is also after `j`. We do not need a list of all indices or a third nested loop.
+
+### Current tight loop bounds, as pushed December 29
 
 ```java
-if (i > 0 && a[i] == a[i - 1]) {
-    continue;
+for (int i = 0; i < a.length - 2; i++) {
+    for (int j = i + 1; j < a.length - 1; j++) {
+        // Lookup a third index k > j.
+    }
 }
 ```
 
-`continue` skips **the current outer-loop iteration**. It does *not* prevent equal values at the distinct `i` and `left` indices.
+```text
+n = 5
+indices:    0    1    2    3    4
+                      i    j    k    <- last possible ordered triple
+```
 
-### Diagram B - Why `left` and `right` duplicates are skipped after a match
+- `i < n-2` permits `i` through `n-3`; `j < n-1` permits `j` through `n-2`; this always leaves room for `k`.
+- My previous wider bounds (`i < n`, `j < n`) were **also correct**, not a correctness bug. At `i = n-1`, the inner loop never begins because `j = n`; at `j = n-1`, no `loc > j` can exist. The tighter bounds simply avoid unnecessary iterations.
+- These bounds do **not** rule out repeated values across different valid triples. The `HashSet` is still required by this implementation.
+
+### Why `Collections.sort(result)` is needed **here**
+
+Java `List.equals` (and therefore `HashSet<List<Integer>>` equality) compares values **in order**:
+
+```text
+Same value combination, different encounter order:
+    [-1, 2, -1] != [-1, -1, 2]    // as Lists
+
+After Collections.sort(result):
+    [-1, -1, 2] == [-1, -1, 2]    // equal canonical keys
+```
+
+**Sorting standardizes the representation; the `HashSet` actually removes duplicates.** Sorting a triplet alone does not stop it being output multiple times.
+
+### Actual mistakes and hints from earlier coding
+
+- **Early `break` after the first match:** I initially stopped the `j` loop. This could drop distinct answers, e.g. `[-2,0,1,1,2]` contains both `[-2,0,2]` and `[-2,1,1]`. The `break` was removed (a commented remnant remains in the pushed source).
+- **Deduplication strategy:** I independently suggested sorting each triplet and testing `output.contains(result)`. The reviewer **explicitly suggested a `HashSet`** because scanning a `LinkedList` of prior outputs costs more. I did **not** independently invent the set-based optimization in that first revision.
+- **Adding to `seen` but forgetting `output`:** An earlier draft deduplicated but left the actual result list empty. Both insertions now happen.
+- **December 29 recall:** I first thought repeated values might require storing **all** indices and wondered if that would make the solution O(n³). The reviewer reminded me that just the **last** index is sufficient, retaining expected O(n²) pair processing. I then inspected my existing source and tightened the bounds after discussion.
+
+**Complexity:** Expected O(n²) time (O(1) expected hash lookup/insert per pair; three-element sorting is constant time). O(n) for the table, plus output and the deduplication set, potentially O(n²) stored results. Java `int` complement arithmetic can overflow on inputs outside LC15's published bounds; no change made for that optional robustness case.
+
+## 2. Sorted two-pointer approach | Solution2_2026.java
+
+### Current algorithm
+
+1. Sort the entire input array with `Arrays.sort(a)`. This mutates the input.
+2. For each fixed index `i` from `0` through `n-3` (`i < a.length-2`), **skip repeated `i` values** after their first occurrence.
+3. Set `left = i+1` and `right = n-1`. While `left < right`, compare the sum of **all three values**: `a[i] + a[left] + a[right]`.
+4. If the sum is negative, advance `left`; if positive, decrement `right`.
+5. On zero, record the triplet; **skip adjacent duplicate values** on both sides, *then* advance `left` and `right` once more.
+
+Unlike the hash solution, **the input is already sorted** and selected indices obey `i < left < right`, so each triplet is already in ascending value order. There is no need for `Collections.sort(result)` or a deduplication `HashSet`.
+
+### Diagram A: A duplicate value is still allowed inside one triplet
+
+```text
+index:      0    1    2    3    4
+value:     -1   -1    0    1    2
+            i    L              R   -> [-1,-1,2], valid
+```
+
+- When `i=0`, `left=1` may legitimately use the second `-1`: **different index**, same value.
+- On a *later outer-loop iteration*, `i=1` is skipped because `a[1]==a[0]`. That prevents duplicate *answers*, not the repeated values **within** a valid answer.
+- The current source uses the short rule `if (i > 0 && a[i] == a[i-1]) continue;`. The outer `for` moves `i`; do **not** manually skip `i` inside that condition.
+
+### Diagram B: Why one pointer step is not always enough after a match
 
 ```text
 index:      0    1    2    3    4
 value:     -2    0    0    2    2
-            i    L              R   => -2 + 0 + 2 = 0
-                 ^              ^
-                 record [-2, 0, 2]
+            i    L              R   -> record [-2,0,2]
+
+If we only do left++ and right--:
+            i         L    R        -> same [-2,0,2] again!
 ```
 
-If we only advanced once, we would land on the same values:
-
-```text
-index:      0    1    2    3    4
-value:     -2    0    0    2    2
-            i         L    R         => again [-2, 0, 2] (duplicate!)
-```
-
-Instead, **my implementation skips adjacent duplicate values before the final one-step pointer moves**:
-
-```text
-After recording the first match:
-  left:  index 1 (0)  -> skip equal next 0 -> index 2 (0)
-  right: index 4 (2)  -> skip equal prev 2 -> index 3 (2)
-  then:  left++ -> 3; right-- -> 2; pointers cross, stop.
-```
-
-The matching portion of my code is:
+My current code uses **`while` loops** *after finding a match* to skip all equal neighbors at `left` and `right`, **then** takes one final inward step with both pointers:
 
 ```java
-while (left < right && a[left] == a[left + 1]) {
-    left++;
-}
-while (left < right && a[right] == a[right - 1]) {
-    right--;
-}
+while (left < right && a[left] == a[left + 1]) left++;
+while (left < right && a[right] == a[right - 1]) right--;
 left++;
 right--;
 ```
 
-Another equally valid pattern is to **move both pointers first**, then compare with their just-visited neighbors: `a[left] == a[left - 1]` and `a[right] == a[right + 1]`. **Do not mix the two patterns' comparison directions.**
+In this pattern, the `while` conditions compare to the **next** left value / **previous** right value **before** the final step. Another valid pattern moves first and then skips by comparing with the last-visited neighbors. **Do not mix the comparison directions between those patterns.** The `left < right` guards also make neighboring accesses safe.
 
-### What I got wrong during this revision
+### Actual mistakes and refinements
 
-1. **Started the outer loop at `i = 1`.** It must start at `i = 0`. Otherwise the first value is never fixed, which can lose `[-1, -1, 2]`.
-2. **Skipped duplicates but forgot to advance both pointers after a match.** If neither neighboring value repeats, the pointers stay put and the loop never ends. Adding `left++` and `right--` after the duplicate-skipping loops fixes it.
-3. **Initially retained a `HashSet`.** It worked, but was unnecessary once the duplicate-skipping rules were understood.
-4. **Took multiple explanations to understand repeated -1s.** The breakthrough: skipping a value as a *future fixed `i`* does not stop it from appearing as `left` during an earlier `i` iteration.
+- My earliest two-pointer code started `i` at **1**, incorrectly excluding `i=0`; this could lose `[-1,-1,2]`.
+- In an early draft I skipped duplicates but **forgot to advance both pointers** after recording a match. If adjacent values differed, the same pointers would be revisited forever. This was corrected after review.
+- I initially retained an unnecessary `HashSet`; sorted-pointer duplicate skipping makes it redundant.
+- During December 29 notes recall, I initially discussed `left + right` and needed a reminder to consider **`a[i]`** in the three-value sum.
+- On December 29, I first changed the outer bound from `i<n` to `i<n-1`, then to the tight `i<n-2` after discussion. All three bounds give correct results with `while(left<right)`; the tighter one simply skips futile outer iterations.
+- I independently recognized during the review that this approach **doesn't have a HashSet**, unlike the hash-table method. The reviewer reinforced why merely moving each pointer once can still duplicate answers.
 
-**Exact rule to retain:**
+**Complexity:** O(n²) worst-case scan time after O(n log n) sorting; O(1) auxiliary space for the pointer scan (apart from sorting overhead and output). For extra robustness outside LC15 constraints, compute the three-number sum as `long` to avoid `int` overflow.
 
-| Pointer | When we skip duplicates | Why |
+## 3. Comparison at a glance
+
+| | Hash table | Sorted two pointers |
 | --- | --- | --- |
-| `i` | At the beginning of a new outer iteration, when `a[i] == a[i-1]` | A previous `i` already explored this fixed value |
-| `left` | **After recording a match**, skip repeated values while moving right | Same fixed `i` and same left value would repeat that answer |
-| `right` | **After recording a match**, skip repeated values while moving left | Same fixed `i` and same right value would repeat that answer |
+| Source | [`Solution1_2026.java`](Solution1_2026.java) | [`Solution2_2026.java`](Solution2_2026.java) |
+| Pair exploration | `i,j` loops + last-index lookup | Fixed `i`, then inward pointer scan |
+| Tight outer bound | `i < n-2` | `i < n-2` |
+| Duplicate answers | Sort *each triplet* and use `HashSet` | Skip repeated `i`, `left`, `right` |
+| Expected/worst scan time | O(n²) expected | O(n²) worst-case |
+| Extra memory | O(n) lookup + dedup/output storage | O(1) pointer scan + sorting overhead/output |
+| Mutates input? | No | Yes |
+| Interview preference | Useful alternative | Preferred |
 
-**Don't skip arbitrary duplicates across different pointer roles.** Duplicate *values* inside one valid triplet are allowed if their *indices* differ.
+## 4. Learning and review record
 
-### Complexity and small cleanup
+| When | Mode | What happened | Independence / gaps |
+| --- | --- | --- | --- |
+| Dec 24-25, 2026 | Java practice | Reconstructed two O(n²) approaches, submitted Java, corrected break, result-list insertion, pointer/duplicate mistakes | Both approaches recalled; **HashSet was explicitly suggested**, and precise dedup rules required help |
+| Dec 29, 2026 | **Markdown-study review** | Recalled both approaches aloud; worked through index bounds, last-index lookup, duplicate values, pointer skipping and `Collections.sort(result)` | Stronger recall, but needed clarifications. **Does not count as a coding revision** |
+| Dec 29, 2026 | Source inspection and edit | Looked at existing Java; tightened both loop bounds; pushed both files and had them checked | Guided source review/edits, **not cold reimplementation** |
 
-- **Time:** O(n²), including sorting.
-- **Auxiliary space for the pointer scan:** O(1), excluding sorting implementation overhead and result storage.
-- `Collections.sort(result)` is unnecessary because `a` is sorted and `i < left < right`.
-- The saved file still imports `Collections` and `HashSet`, though it does not use them.
-- For robustness against Java `int` overflow, calculate the sum once as `long sum = (long) a[i] + a[left] + a[right];`; the saved code currently uses `int` arithmetic.
+**Current state:** Both currently pushed Java implementations are correct for LC15 constraints. **Independent, delayed, end-to-end Java mastery is not yet demonstrated.** Solution speed and help-free first-submission performance have not been measured.
 
----
+## 5. Next delayed Java test (separate from notes study)
 
-## 4. Comparing the approaches
-
-| | Hash table: `Solution1_2026` | Two pointers: `Solution2_2026` |
-| --- | --- | --- |
-| Core technique | Find third value with a last-index lookup | Sort and search from both ends |
-| Time | O(n²) expected | O(n²) |
-| Duplicate handling | Sort each triplet; `HashSet<List<Integer>>` | Skip repeated `i`, `left`, `right` |
-| Extra dedup space | Up to O(n²) | O(1) |
-| Mutates input? | No | Yes, `Arrays.sort(a)` |
-| Interview preference | Good alternative | Preferred |
-
-## 5. Next revision - independent mastery check
-
-**Revision #3:** At least a full day after this attempt. Don't read this file or either solution before trying.
-
-1. Explain both methods without hints; implement the **two-pointer solution first**.
-2. Test `[-1, -1, 2]`, `[-2, 0, 0, 2, 2]`, `[0, 0, 0, 0]`, `[-4, -1, -1, 0, 1, 2]`, and `[-2, 0, 1, 1, 2]`.
-3. Measure elapsed time; record whether any hint was needed and whether the final implementation required correction.
-4. The specific mastery target is **independent, correct duplicate handling**, not just recalling the two-pointer movements.
-
-**Current assessment:** I recalled both algorithms independently and wrote working versions, but needed several guided corrections around deduplication and pointer advancement. Treat this as progress, **not yet a clean independent solve**.
-
-
-## 6. Deliberate Markdown revision - December 29, 2026
-
-**Mode:** Notes-only active recall and explanation, **not** a Java coding revision. **Time:** Not recorded. **Last notes review:** December 29.
-
-- Before looking at implementation, I independently recalled both the pair + lookup approach and sorting with two pointers.
-- **Index bounds:** Initially uncertain, but reasoned out that for `i < j < k < n`, the outer loop uses `i < n - 2`, and the inner pair loop uses `j < n - 1`.
-- **Hash-table variant:** I first suggested storing all indices for each value and worried that processing many repetitions could lead to O(n³) work. The reviewer reminded me that storing **only the last index** per value suffices: if any occurrence is after `j`, the last occurrence is too. I independently recalled using a `HashSet` to remove duplicate triplets for this approach.
-- **Sorted two-pointer variant:** I recalled moving `left` and `right` according to the sum, and skipping repeated fixed `i` values. I initially discussed `left + right` rather than explicitly including `a[i]`; reviewer corrected that the three-value sum is tested.
-- **Deduplication:** I recognized during the discussion that unlike the first approach, the sorted two-pointer solution does **not** need a `HashSet`. The reviewer clarified that merely incrementing each pointer once after finding a match can still repeat `[-2,0,2]` for `[-2,0,0,2,2]`. Skip adjacent repeated values, then advance.
-- **Assessment:** Strong conceptual recall of both techniques; loop details and precise duplicate skipping still need independent Java verification. **Not independently mastered end-to-end.**
-
-**Next:** Delayed **cold Java** attempt, at least 24 hours after the previous Java coding attempt, **without reading this note immediately beforehand**. Track speed, hints and first-submission correctness. Today's notes-only review does not advance any coding revision number.
-
-### Why `Collections.sort(result)` matters in the hash-table solution
-
-During the December 29 review I asked why we sort each three-element result. Different `i, j, k` choices can discover the **same three values in different orders**. Java compares `List<Integer>` objects **in element order**, so `[-1,2,-1]` and `[-1,-1,2]` are unequal and would both survive in `HashSet<List<Integer>>`. Sorting each triplet first canonicalizes both to `[-1,-1,2]`, so the set can detect duplicates.
-
-```text
-Hash-table approach (original input not sorted):
-  [-1, 2, -1]  -> sort -> [-1, -1, 2]
-  [-1, -1, 2]  -> sort -> [-1, -1, 2]
-  Both have the same canonical list key -> one result.
-
-Sorted two-pointer approach:
-  Arrays.sort(input) already guarantees a[i] <= a[left] <= a[right].
-  No per-triplet Collections.sort needed; skip duplicate pointer values instead.
-```
-
-**Distinction:** `Collections.sort(result)` standardizes triplet order; the `HashSet` actually removes duplicates. Sorting alone does **not** deduplicate output.
-
-## 7. Follow-up code review and corrected bounds - December 29, 2026
-
-After the notes-only exercise, I opened both existing Java implementations, reviewed their loop bounds, and **pushed changes myself**. These edits occurred **after reviewing explanations and source**, so they are **not** a cold Java coding revision and do **not** establish independent delayed mastery.
-
-- **Hash-table solution** [`Solution1_2026.java`](Solution1_2026.java): The old bounds (`i < n`, `j < n`) were already **correct**, because the inner loop cannot run when `i = n-1`, and `loc > j` cannot succeed when `j = n-1`. I explicitly asked why they were valid, then tightened them to `i < n-2` and `j < n-1` to avoid pointless pairs. Remember: `i < j < k < n`.
-- **Two-pointer solution** [`Solution2_2026.java`](Solution2_2026.java): I revised the outer bound first to `i < n-1`, then to the tight `i < n-2` after review. No logic bug in the wider bounds; they only caused extra, useless iterations. I kept the `while` loops that skip matching neighboring left/right values **after a found triplet**, followed by one final `left++` and `right--`. Simple single-step moves alone can repeat the same values.
-- **Key distinction I articulated:** The pair + lookup approach needs a `HashSet` of sorted triplets to deduplicate; the sorted two-pointer approach does not, because duplicate values are skipped during the scan.
-- **Pushed source verification:** Both files now contain the tightened bounds and correct deduplication logic. Both are O(n²) expected/worst-case scan time respectively; the hash solution uses extra storage for keys/deduplication, whereas two pointers need no separate deduplication set.
-- **Optional cleanup left untouched:** Unused imports in both Java files; a commented `break` in the hash solution. No correctness reason to edit them.
-- **Outcome:** Stronger understanding of why both original and tightened bounds are correct, and why skipping duplicate neighbors requires `while`, not a single unconditional step. **Independent end-to-end Java mastery still untested today.** Duration not recorded.
-
-**Next:** Delayed Java reconstruction without reviewing these notes or files directly beforehand. Track whether the loop bounds, skipping repeated `i`, and skipping `left`/`right` after a match all come back without hints.
+- After a meaningful delay from this December 29 source/notes exposure, reconstruct the **sorted two-pointer** approach without opening source or notes. Honor the minimum **24-hour** separation from the previous coding attempt; this is a recall test, not another immediate correction.
+- Measure elapsed time and hints. Test `[-1,-1,2]`, `[-2,0,0,2,2]`, `[0,0,0,0]`, `[-4,-1,-1,0,1,2]`, and `[-2,0,1,1,2]`.
+- **Mastery targets:** Correct outer bounds, duplicate handling for `i`/both pointers, correct movement after a match, no unnecessary `HashSet`; explain how index uniqueness differs from value-triplet uniqueness.
+- Keep notes-only review dates separate from numbered Java attempts; do not label guided edits as an independent revision.
