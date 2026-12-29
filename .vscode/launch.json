@@ -5,6 +5,13 @@
             "type": "java",
             "name": "Solution_2026",
             "request": "launch",
+            "mainClass": "arrays.trappingrainwater_lc42.rev1.Solution_2026",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
+            "name": "Solution_2026",
+            "request": "launch",
             "mainClass": "dynamicprogramming.maximumproductsubarray_lc152.rev1.Solution_2026",
             "projectName": "com.example-cos"
         },
