@@ -187,3 +187,17 @@ Another equally valid pattern is to **move both pointers first**, then compare w
 4. The specific mastery target is **independent, correct duplicate handling**, not just recalling the two-pointer movements.
 
 **Current assessment:** I recalled both algorithms independently and wrote working versions, but needed several guided corrections around deduplication and pointer advancement. Treat this as progress, **not yet a clean independent solve**.
+
+
+## 6. Deliberate Markdown revision - December 29, 2026
+
+**Mode:** Notes-only active recall and explanation, **not** a Java coding revision. **Time:** Not recorded. **Last notes review:** December 29.
+
+- Before looking at implementation, I independently recalled both the pair + lookup approach and sorting with two pointers.
+- **Index bounds:** Initially uncertain, but reasoned out that for `i < j < k < n`, the outer loop uses `i < n - 2`, and the inner pair loop uses `j < n - 1`.
+- **Hash-table variant:** I first suggested storing all indices for each value and worried that processing many repetitions could lead to O(n³) work. The reviewer reminded me that storing **only the last index** per value suffices: if any occurrence is after `j`, the last occurrence is too. I independently recalled using a `HashSet` to remove duplicate triplets for this approach.
+- **Sorted two-pointer variant:** I recalled moving `left` and `right` according to the sum, and skipping repeated fixed `i` values. I initially discussed `left + right` rather than explicitly including `a[i]`; reviewer corrected that the three-value sum is tested.
+- **Deduplication:** I recognized during the discussion that unlike the first approach, the sorted two-pointer solution does **not** need a `HashSet`. The reviewer clarified that merely incrementing each pointer once after finding a match can still repeat `[-2,0,2]` for `[-2,0,0,2,2]`. Skip adjacent repeated values, then advance.
+- **Assessment:** Strong conceptual recall of both techniques; loop details and precise duplicate skipping still need independent Java verification. **Not independently mastered end-to-end.**
+
+**Next:** Delayed **cold Java** attempt, at least 24 hours after the previous Java coding attempt, **without reading this note immediately beforehand**. Track speed, hints and first-submission correctness. Today's notes-only review does not advance any coding revision number.
