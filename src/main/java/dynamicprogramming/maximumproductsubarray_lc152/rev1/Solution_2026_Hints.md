@@ -79,3 +79,9 @@ Only opened after my first 2026 attempt:
 **Mode B - deliberate Markdown study:** Review this note separately later; compare the two tracked extremes, the three candidates, and the contiguity invariant. Reading/writing the note is **not** a coding revision.
 
 **Mode A - next Java recall:** No earlier than **24 full hours after the Dec 28 attempt**, suggested **Dec 30-31**. Present the problem alone, without this note or Java code. Measure elapsed time and independence. Target: independently derive both transitions, handle negatives/zeros, and implement O(n) time with O(1) auxiliary space. If guidance is needed, mark the result as guided, not mastered.
+
+## December 29, 2026 - source verification, not a revision
+
+I asked for a check of the previously corrected implementation and reposted its source. The actual pushed [`Solution_2026.java`](Solution_2026.java) on `main` matches that corrected version: it initializes both extrema from the first number, evaluates the current number and both previous extrema multiplied by it, then updates the global maximum. No code changes were necessary.
+
+**Do not count this as a Java coding revision or Markdown-study revision.** I did not rederive or reimplement the algorithm independently today. The next delayed coding attempt remains scheduled **no earlier than 24 hours after the December 28 attempt**, preferably cold, with a goal of O(1) auxiliary space and explicit tracking of hints and speed.
