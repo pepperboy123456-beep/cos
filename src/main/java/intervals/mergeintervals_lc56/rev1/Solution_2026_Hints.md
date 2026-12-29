@@ -3,9 +3,9 @@
 **First 2026 attempt:** Began December 25, 2026; final corrected implementation submitted in chat December 27, 2026.  
 **Current Java:** [`Solution_2026.java`](Solution_2026.java) (December 27 implementation, now verified on GitHub `main`; the user pushes their own Java).  
 **2017 versions:** [Practice.java](Practice.java), [UsingSorting.java](UsingSorting.java), [TLE_NoSorting_UsingTempLinkedList.java](TLE_NoSorting_UsingTempLinkedList.java).  
-**Learning outcome:** Initial correct solution required guidance; on December 29 I independently recalled sorting and the rolling merged interval, but **the touching-endpoint boundary was prompted before coding**. Still not independently mastered.  
+**Learning outcome:** First complete Java solution (December 27) was guided. On December 29, a **notes-only conceptual revision** independently recalled sorting and the running merged interval, but the inclusive touching-endpoint boundary needed a prompt. No new Java implementation; independent mastery remains unverified.  
 **Elapsed solution time:** Not recorded. Work was spread across multiple sessions, so do not infer a time from the chat timestamps.  
-**Current revision:** Spaced Java revision started **December 29** (conceptual recall complete; **Java implementation not yet submitted**). This attempt is more than 24 hours after the December 27 submission. Track coding outcome, hint dependence and duration when the code arrives. Do not mark this revision completed yet.
+**Latest revision:** **December 29, 2026 - Markdown/conceptual review only (Mode B), completed**. **Latest Java implementation:** December 27, 2026. **Java coding revision #2:** still pending; December 29 does **not** advance its count. No new implementation was attempted.
 
 ## 1. Problem and examples
 
@@ -228,14 +228,14 @@ Unlike the 2017 `Practice.java`, the 2026 method follows LeetCode's modern `int[
 
 **Important:** The final 2026 algorithm was partly guided through counterexamples and the exact sort API. Similarity to the preserved 2017 solution does not prove independent recall.
 
-## 8. December 29 spaced revision - in progress, not yet a submitted Java attempt
+## 8. December 29 Markdown-only revision - completed; Java revision pending
 
-**Mode A (Java recall):** More than 24 hours after the December 27 implementation. On December 29, before opening the previous Java code, I **independently recalled** sorting by start, tracking the current merged start/end, taking the maximum end on overlap, and beginning a new interval when there is a gap. I initially proposed a **strict** start-versus-end comparison. The reviewer explicitly explained that `<=` is required for intervals touching at an endpoint; I asked to record that hint. **No new Java implementation has been submitted as of this update.**
+**Mode B - conceptual/Markdown study, December 29 (completed).** I reviewed the problem verbally rather than implementing it. Without opening the previous code, I independently recalled **sort by start**, maintain the current merged **start and running end**, extend the end to the maximum on overlap, and emit the previous block when a gap starts a new one. I initially said **strict `<`**. The reviewer pointed out the required **`<=`** check when endpoints touch and reminded me to add the final merged interval after the loop. I specifically requested that this boundary guidance be recorded. **No Java code was written or submitted during this review.** Duration was not measured.
 
-**Already revealed in this attempt:** The inclusive `<=` boundary and reminder to emit the final merged interval. These were **pre-code hints**, so a later correct first submission should not be labeled fully independent. Do not expose any further saved Java code or previous solution before the user implements it.
+**Attribution:** Core approach recalled independently in this discussion; touching-endpoint boundary and final-output reminder were **guided**. This is **not a Java coding revision**, even though an implementation was initially planned; the user explicitly chose to defer Java and move on.
 
-**Fresh example policy:** Use unfamiliar interval values in future recall prompts, to avoid recognition from the archived examples. Historical tests in earlier sections document the earlier attempts, not reusable test prompts.
+**Next Mode A - spaced Java implementation (#2): pending.** The last completed Java attempt was December 27, so the minimum 24-hour spacing is already satisfied. Prefer a later cold attempt (e.g., December 30-31) to create distance from today's explanations. Present the problem and a **fresh example** only, without the old code, this file, or algorithm hints. Record actual duration or 'not recorded', hints, first-submission correctness, the inclusive boundary, sorting, nested intervals, and final interval emission. Do not claim independent mastery until a delayed implementation succeeds without assistance.
 
-**What to record when code arrives:** Actual elapsed time (or **not recorded**); which parts were reconstructed without help; the pre-code boundary/final-output reminders; any after-submission corrections; first-submission correctness, complexities and next due date. A delayed unprompted implementation after at least 24 hours will be needed to demonstrate fully independent mastery.
+**Fresh example policy:** Use unseen interval values in future review prompts. Historical examples earlier in these notes document actual past errors or tests and should not be reused as leading prompts.
 
-**Current status:** Archive LC56 covered; December 29 spaced coding revision **underway** with correct core algorithm recalled but **boundary guidance provided**. Neither full coding correctness nor independent mastery can be asserted for this revision yet.
+**Current status:** Archive LC56 covered; December 29 **notes-only review complete**, **coding revision #2 not attempted**, independently mastered Java solution **not yet demonstrated**.
