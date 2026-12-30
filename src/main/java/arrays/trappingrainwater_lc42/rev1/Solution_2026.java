@@ -19,22 +19,29 @@ public class Solution_2026 {
     
     public int trap( int[] a)
     {
-        // int left = 0;
-        // int right = a.length-1;
-        // int maxLeft = a[0];
-        // int maxRight = a[a.length - 1];
+        if (a == null || a.length == 0) return 0;
 
-        // int result = 0;
-        // while(left < right) {
-        //     if()
-        // }
+        int left = 1;
+        int right = a.length-2;
+        int maxLeft = a[0];
+        int maxRight = a[a.length - 1];
+
+        int result = 0;
+        while(left <= right) {
+            
+            if(maxLeft < maxRight) {
+                result += Math.max(0, maxLeft - a[left]);
+                
+                maxLeft = Math.max(maxLeft, a[left]);
+                left++;
+            } else {
+                result += Math.max(0, maxRight - a[right]);
+                
+                maxRight = Math.max(maxRight, a[right]);
+                right--;
+            }
+        }
         
-        // for(int i=0;i<a.length;i++) {
-        //     result += Math.max(0, Math.min(maxLeft[i], maxRight[i]) - a[i]);
-        // }
-
-        // return  result;
-
-        return 0;
+        return result;
     }
 }
