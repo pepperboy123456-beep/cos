@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Solution_2026",
+            "request": "launch",
+            "mainClass": "backtracking.generateparentheses_lc22.rev1.Solution_2026",
+            "projectName": "com.example-cos"
+        },
+        {
+            "type": "java",
             "name": "Solution_ON_time_ON_space_2026",
             "request": "launch",
             "mainClass": "arrays.trappingrainwater_lc42.rev1.Solution_ON_time_ON_space_2026",
