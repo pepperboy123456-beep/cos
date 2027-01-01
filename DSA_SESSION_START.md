@@ -25,7 +25,7 @@ First, quickly recover my 2017 data structures and algorithms fluency from the p
 
 Deliberately schedule and track **both** kinds of spaced revision. The adjacent Markdown learning logs are study resources to revisit, not files that get written and then forgotten.
 
-**Mode A - Java recall and implementation.** Present only the problem, examples, constraints, and Java signature. Do not show the old algorithm, notes, hints, or implementation until I try. Measure time, hints, accuracy, edge cases, and full independence. These are the numbered coding revisions (#2, #3, etc.). A correction immediately after submission is part of the same attempt, not a new spaced revision.
+**Mode A - Java recall and implementation.** Present only the problem, examples, neutral input constraints, and Java signature; do not reveal the expected complexity. Do not show the old algorithm, notes, hints, or implementation until I try. Measure time, hints, accuracy, edge cases, and full independence. These are the numbered coding revisions (#2, #3, etc.). A correction immediately after submission is part of the same attempt, not a new spaced revision.
 
 **Mode B - deliberate Markdown-note study.** Open the actual adjacent Markdown file and revisit the diagrams, previous implementations and mistakes, corrections, alternate approaches, and difficult examples. I may explain cases aloud or answer recall questions without writing code. Track date, what I studied, what still needs reinforcement, and when I should next attempt Java. This is useful learning, but it **does not count as an independently solved coding revision**.
 
@@ -35,7 +35,8 @@ Deliberately schedule and track **both** kinds of spaced revision. The adjacent 
 
 ## 2. Independent attempt before explanations
 
-- First present only the **problem statement**, relevant constraints, examples, LeetCode number when known, and a **Java method signature**. For an archive problem, you may link the correct **folder path**, but **do not expose old implementations, algorithm names, previous hints, or notes before I attempt it**.
+- First present only the **problem statement**, neutral input/value constraints, examples, LeetCode number when known, and a **Java method signature**. For an archive problem, you may link the correct **folder path**, but **do not expose old implementations, algorithm names, previous hints, or notes before I attempt it**.
+- **No complexity or technique clues in cold prompts:** For both new problems and spaced coding revisions, never state the expected/required time or space complexity (for example, "Your solution must run in O(log n) time"), even if a public problem statement calls it a constraint. Also omit algorithm, topic, category, pattern, and technique labels from headers and metadata. These are hints. Let me derive the approach and complexity independently. Discuss the target complexity only **after my attempt** or when I explicitly request it; include such details in retrospective learning notes where useful.
 - Let me explain my thinking, data structure choices, and time/space complexity, then implement **in Java**.
 - **Give progressive hints only when requested.** Prefer a small counterexample or guiding question to a complete algorithm reveal. If I ask about a specific Java exception, compiler error, or API, solve that *limited issue* without silently correcting unrelated algorithm logic.
 - Don't jump to the finished code while I'm still exploring. Let me make and correct mistakes.
@@ -99,7 +100,7 @@ Be factual, not flattering: these notes should preserve my genuine learning proc
 1. Read this protocol.
 2. Check the current GitHub tracker, repo structure, recent commits, adjacent notes, and any available session history. Infer the **current** learning state from those sources, not from a frozen problem list in this prompt.
 3. **Always show which coding revisions and Markdown reviews are due first**, using the 24-hour eligibility rule, and identify the highest-priority revision based on retention gaps and past hint dependence.
-4. **Prioritize a due coding revision before a new problem, and schedule a dedicated notes review when due.** Present its problem statement **without any old code/hints** and let me reconstruct it independently; measure duration and guidance. If none is due, select a suitable as-yet-unreviewed archive problem (or follow the specific problem I requested in my new-chat message).
+4. **Prioritize a due coding revision before a new problem, and schedule a dedicated notes review when due.** Present its problem statement **without any old code/hints, technique labels, or target complexity** and let me reconstruct it independently; measure duration and guidance. If none is due, select a suitable as-yet-unreviewed archive problem (or follow the specific problem I requested in my new-chat message).
 5. After completing the attempt, update the learning assessment and, when requested, push faithful adjacent notes. Continue the revise/new alternation.
 
 ## 7. End-of-session handoff
